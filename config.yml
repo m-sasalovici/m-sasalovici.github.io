@@ -82,10 +82,10 @@ params:
           url: mailto:markus.sasalovici@uni-ulm.de
        # - name: Zoom
        #   url: https://www.zoom.us/my/igelfeld
-        - name: Location
-          url: location/
-        - name: Office Hours
-          url: officehours/
+       # - name: Location
+       #   url: location/
+       # - name: Office Hours
+       #   url: officehours/
         - name: Google Scholar
           url: https://scholar.google.de/citations?user=WjhBSWIAAAAJ&hl=de
         - name: GitHub
