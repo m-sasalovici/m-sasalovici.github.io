@@ -31,7 +31,7 @@ h3 a { text-decoration:none; }
 .pub .authors { font-size:12.5px; margin-bottom:3px; }
 .pub .links { font-size:13px; margin-top:4px; }
 .media img, .media video, .media iframe, .yt { display:block; width:100%; aspect-ratio:16/9; object-fit:contain; border:1px solid var(--line); border-radius:6px; background:#fff; }
-.yt { cursor:pointer; background-size:contain; background-position:center; background-repeat:no-repeat; }
+.yt { cursor:pointer; background-size:contain; background-position:center; background-repeat:no-repeat; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 .yt span { display:inline-block; width:40px; height:40px; line-height:40px; border-radius:50%; background:rgba(22,22,24,.82); color:#fff; font-size:15px; }
 .pub.playing { grid-template-columns:minmax(0,1fr); }
 .pub.playing > :last-child { grid-column:1; }
@@ -79,13 +79,13 @@ small { display:block; color:var(--mute); font-size:13px; }
 .n { text-align:right; color:var(--mute); }
 .todo { border:1px dashed var(--accent); border-radius:8px; padding:14px 18px; color:var(--mute); font-size:14px; }
 footer { padding-top:80px; padding-bottom:40px; font-size:13px; color:var(--mute); }
-.js .reveal { opacity:0; transform:translateY(14px); transition:opacity .6s,transform .6s; }
+@media screen { .js .reveal { opacity:0; transform:translateY(14px); transition:opacity .6s,transform .6s; } }
 .js .reveal.in { opacity:1; transform:none; }
 @media (max-width:760px) {
   .hero { grid-template-columns:minmax(0,1fr); min-height:0; padding-top:24px; gap:8px; }
   /* On phones the drawn head and shoulders span exactly the height of the 112px portrait.
      In wider windows the figure grows, and the portrait stays centred beside it. */
-  .hero { position:relative; --fig:clamp(143px, calc(143px + (100vw - 440px) * 1.4), 300px); }
+  .hero { position:relative; --fig:clamp(143px, min(calc(143px + (100vw - 440px) * 1.4), 40vh), 300px); }
   .portrait { margin-block:calc((var(--fig) - 143px) / 2); }
   #figure { position:absolute; top:2px; right:0; height:var(--fig); width:auto; }
   .pub { grid-template-columns:104px minmax(0,1fr); column-gap:12px; }
