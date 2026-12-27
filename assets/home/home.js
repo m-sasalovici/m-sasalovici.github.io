@@ -33,8 +33,9 @@
 
   // Lines made of round dots.
   const dotted = (path, color, size = 2.4, gap = 6, offset = 0) => {
-    ctx.strokeStyle = color; ctx.lineWidth = size; ctx.lineCap = 'round';
-    ctx.setLineDash([.01, gap]); ctx.lineDashOffset = offset;
+    const px = 600 / f.w; // drawing units per screen pixel: small figures keep visible, separate dots
+    ctx.strokeStyle = color; ctx.lineWidth = Math.max(size, 1.3 * px); ctx.lineCap = 'round';
+    ctx.setLineDash([.01, Math.max(gap, 2.8 * px)]); ctx.lineDashOffset = offset;
     ctx.stroke(path);
     ctx.setLineDash([]);
   };
@@ -42,7 +43,7 @@
   const circle = (x, y, r) => { const p = new Path2D(); p.arc(x, y, r, 0, TAU); return p; };
   const text = (t, x, y, color, size = 13, align = 'left') => {
     if (f.w < 300) return; // unreadable at phone size
-    ctx.fillStyle = color; ctx.font = `500 ${size}px Inter,-apple-system,"Segoe UI",sans-serif`;
+    ctx.fillStyle = color; ctx.font = `500 ${Math.max(size, 10 * 600 / f.w)}px Inter,-apple-system,"Segoe UI",sans-serif`;
     ctx.textAlign = align; ctx.fillText(t, x, y);
   };
 
