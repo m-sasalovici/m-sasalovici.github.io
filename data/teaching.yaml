@@ -1,6 +1,6 @@
-- { role: "Master’s theses", place: "6 supervised, mostly as second supervisor" }
+- { role: "Master’s theses", place: "6 supervised" }
 - { role: "Working students", place: "2 supervised" }
-- { period: "Winter 2026/27", role: "Project: Design Thinking for Interactive Systems", place: "2 student groups · Ulm University", url: "https://www.uni-ulm.de/in/mi/lehre/wintersemester-2026-2027/projekt-design-thinking-for-interactive-systems/" }
+- { role: "Project: Design Thinking for Interactive Systems", place: "2 student groups · Ulm University" }
 - { role: "Seminar: Research Trends in Visual Computing", place: "3 students · Ulm University" }
-- { period: "Summer 2026", role: "Seminar: Intelligente Fahrzeugsysteme", place: "2 students · Karlsruhe Institute of Technology (KIT)" }
+- { role: "Seminar: Intelligente Fahrzeugsysteme", place: "2 students · Karlsruhe Institute of Technology (KIT)" }
 - { period: "Nov 2017 – Feb 2018", role: "Student assistant: Development of Interactive Applications 1", place: "Furtwangen University" }

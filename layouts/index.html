@@ -132,7 +132,7 @@
     <div class="cv">
       <ul>
         {{- range hugo.Data.teaching }}
-        <li class="reveal">{{ with .period }}<time>{{ . }}</time>{{ end }}<strong>{{ if .url }}<a href="{{ .url }}">{{ .role }}</a>{{ else }}{{ .role }}{{ end }}</strong><small>{{ .place }}</small></li>
+        <li class="reveal">{{ with .period }}<time>{{ . }}</time>{{ end }}<strong>{{ .role }}</strong><small>{{ .place }}</small></li>
         {{- end }}
       </ul>
     </div>
