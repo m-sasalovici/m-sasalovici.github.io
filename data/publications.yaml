@@ -38,6 +38,11 @@
   image: media/augmented-journeys.jpg
   video: media/augmented-journeys.mp4
   award: Honorable Mention
+- title: "Initiating and Sustaining Collaboration in Mixed Reality: A Cross-Traffic Interaction Perspective"
+  authors: [Annika Stampf, Markus Sasalovici, Enrico Rukzio]
+  venue: CHI '25 Workshop on Scaling Distributed Collaboration in Mixed Reality
+  date: "2025-04"
+  summary: A position paper on collaboration between road users in mixed reality.
 - title: "Move, Connect, Interact: Introducing a Design Space for Cross-Traffic Interaction"
   authors: [Annika Stampf, Markus Sasalovici, Luca-Maxim Meinhardt, Mark Colley, Marcel Giss, Enrico Rukzio]
   venue: IMWUT 8(3), 2024
