@@ -35,6 +35,8 @@ h3 a { text-decoration:none; }
 .yt span { display:inline-block; width:40px; height:40px; line-height:40px; border-radius:50%; background:rgba(22,22,24,.82); color:#fff; font-size:15px; }
 .pub.playing { grid-template-columns:minmax(0,1fr); }
 .pub.playing > :last-child { grid-column:1; }
+.min { display:none; margin:0 0 8px auto; font:inherit; font-size:13px; padding:4px 14px; border:1px solid var(--line); border-radius:20px; background:#fff; color:inherit; cursor:pointer; }
+.pub.playing .min { display:block; }
 .pub.plain::before { content:""; aspect-ratio:16/9; border:1px solid var(--line); border-radius:6px; background:radial-gradient(#c4c4c0 1px,transparent 1.6px) 0 0/12px 12px; }
 .award { color:var(--accent); }
 .venue .award { margin-left:8px; }
@@ -85,7 +87,6 @@ footer { padding-top:80px; padding-bottom:40px; font-size:13px; color:var(--mute
   /* Sized so the drawing's top and bottom line up with the 112px portrait. */
   #figure { position:absolute; top:-6px; right:0; height:136px; width:auto; }
   .pub { grid-template-columns:104px minmax(0,1fr); column-gap:12px; }
-  .pub h3 + .authors + p { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; }
   .js .nav { align-items:center; padding-top:8px; padding-bottom:8px; }
   .js .menu { display:grid; place-content:center; gap:5px; width:44px; height:44px; margin-right:-12px; border:0; border-radius:8px; background:none; color:inherit; cursor:pointer; }
   .menu span { width:20px; height:2px; background:currentColor; transition:transform .2s,opacity .2s; }
@@ -104,7 +105,7 @@ footer { padding-top:80px; padding-bottom:40px; font-size:13px; color:var(--mute
 @media (pointer:coarse) {
   .links a, .refs a { display:inline-block; min-width:44px; padding:12px 0; }
   .links, .pub .links { row-gap:0; }
-  .filters button { min-height:44px; }
+  .filters button, .min { min-height:44px; }
 }
 @media (prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto; }

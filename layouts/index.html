@@ -82,6 +82,9 @@
     <article class="pub reveal{{ if not (or $p.image $p.video $p.youtube) }} plain{{ end }}">
       {{- if or $p.youtube $p.video $p.image }}
       <div class="media">
+        {{- if or $p.youtube $p.video }}
+        <button class="min" type="button">✕ Minimize video</button>
+        {{- end }}
         {{- if $p.youtube }}
         <button class="yt" data-id="{{ $p.youtube }}" aria-label="Play video: {{ $p.title }}" {{ with $p.image }}style="background-image:url('{{ . | relURL }}')"{{ end }}><span>▶</span></button>
         {{- else if $p.video }}
@@ -96,7 +99,6 @@
         {{- $link := or $p.url "" }}{{ with $p.doi }}{{ $link = printf "https://doi.org/%s" . }}{{ end }}
         <h3>{{ if $link }}<a href="{{ $link }}">{{ $p.title }}</a>{{ else }}{{ $p.title }}{{ end }}</h3>
         <p class="authors">{{ range $j, $a := $p.authors }}{{ if $j }}, {{ end }}{{ if eq $a site.Params.author }}<strong>{{ $a }}</strong>{{ else }}{{ $a }}{{ end }}{{ end }}</p>
-        <p>{{ $p.summary }}</p>
         {{- if or $link $p.arxiv }}
         <p class="links">
           {{- with $link }}<a href="{{ . }}">Paper</a>{{ end }}

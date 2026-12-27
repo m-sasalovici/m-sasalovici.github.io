@@ -204,6 +204,21 @@
   // A playing video opens its row up, so the player is large enough to watch.
   document.querySelectorAll('.pub video').forEach(v => v.addEventListener('play', () => v.closest('.pub').classList.add('playing')));
 
+  // Everything that leaves the page opens in a new tab; section links and the email link do not.
+  document.querySelectorAll('main a[href]:not([href^="#"]):not([href^="mailto:"])').forEach(a => { a.target = '_blank'; a.relList.add('noopener'); });
+
+  // Back to the small row: pause a local video, or swap the YouTube player for its thumbnail.
+  document.querySelectorAll('.min').forEach(m => {
+    const pub = m.closest('.pub'), video = pub.querySelector('video'), yt = pub.querySelector('.yt');
+    m.addEventListener('click', () => {
+      video?.pause();
+      pub.querySelector('iframe')?.replaceWith(yt);
+      pub.classList.remove('playing');
+      (video || yt).focus({ preventScroll: true });
+      pub.scrollIntoView({ block: 'nearest' });
+    });
+  });
+
   // YouTube is only contacted after a click; the row then opens up for the player.
   document.querySelectorAll('.yt').forEach(b => b.addEventListener('click', () => {
     const frame = document.createElement('iframe');
