@@ -11,6 +11,7 @@ All content is in plain YAML files. Edit a file, commit, and push to `main`.
 | Publications (figures, videos, awards) | `data/publications.yaml`, media in `static/media/` |
 | Research themes | `data/research.yaml` |
 | Experience and education | `data/experience.yaml` |
+| Teaching and supervision | `data/teaching.yaml` |
 | Awards | `data/awards.yaml` |
 | Talks and visits | `data/timeline.yaml` (publications are added automatically) |
 | Projects | `data/projects.yaml` |

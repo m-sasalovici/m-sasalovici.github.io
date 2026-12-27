@@ -128,6 +128,14 @@
       {{- end }}
     </div>
     {{- end }}
+    <h2 class="sub">Teaching and supervision</h2>
+    <div class="cv">
+      <ul>
+        {{- range hugo.Data.teaching }}
+        <li class="reveal">{{ with .period }}<time>{{ . }}</time>{{ end }}<strong>{{ .role }}</strong><small>{{ .place }}</small></li>
+        {{- end }}
+      </ul>
+    </div>
     <h2 class="sub">Awards</h2>
     <ul class="awards">
       {{- range hugo.Data.awards }}
