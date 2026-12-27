@@ -53,6 +53,6 @@ A push to `main` runs `.github/workflows/hugo.yml`, which builds the site and pu
 
 ## License and credits
 
-The code started from [hugo-website](https://github.com/pmichaillat/hugo-website) by Pascal Michaillat and is available under the [MIT License](LICENSE.md).
+The code is available under the [MIT License](LICENSE.md).
 
 The license does not cover the text, the photo, or the publication figures, videos and book cover. Those belong to their authors and publishers.

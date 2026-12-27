@@ -1,6 +1,5 @@
 MIT License
 
-Copyright (c) 2023–present Pascal Michaillat  
 Copyright (c) 2026 Markus Sasalovici
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
