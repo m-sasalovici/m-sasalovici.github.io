@@ -1,5 +1,9 @@
-# One line per venue and year. The totals and the dot chart are computed from these.
-# The section stays hidden on the published site while this list is empty.
-#
-# - { venue: "CHI", year: 2025, count: 4 }
-# - { venue: "AutomotiveUI", year: 2024, count: 3, note: "Special recognition" }
+# One line per venue, year and track. The totals and the dot chart are computed from these.
+- { venue: CHI, year: 2027, track: Papers, count: 5 }
+- { venue: AutomotiveUI, year: 2026, track: Papers, count: 2 }
+- { venue: CHI, year: 2026, track: Papers, count: 2, note: "Both received Special Recognition" }
+- { venue: AutomotiveUI, year: 2024, track: Papers, count: 2 }
+- { venue: CHI, year: 2024, track: Late-Breaking Work, count: 1 }
+- { venue: CHI, year: 2024, track: Papers, count: 1 }
+- { venue: AutomotiveUI, year: 2023, track: Works in Progress, count: 2 }
+- { venue: AutomotiveUI, year: 2023, track: Workshops and Tutorials, count: 1 }

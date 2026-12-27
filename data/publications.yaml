@@ -8,6 +8,7 @@
   summary: An open-source tool that brings real-time mediated reality into real vehicles, with 15 effects built on object detection, segmentation, depth estimation and inpainting.
   doi: 10.1145/3772318.3791195
   arxiv: "2601.19385"
+  image: media/mirage.jpg
 - title: "Bumpy Ride? Understanding the Effects of External Forces on Spatial Interactions in Moving Vehicles"
   authors: [Markus Sasalovici, Albin Zeqiri, Robin Connor Schramm, Oscar Javier Ariza Nunez, Pascal Jansen, Jann Philipp Freiwald, Mark Colley, Christian Winkler, Enrico Rukzio]
   venue: CHI '25
@@ -15,6 +16,7 @@
   summary: A field study (N=24) showing how vehicle motion affects accuracy, speed, errors and workload across four headset interaction techniques.
   doi: 10.1145/3706598.3714077
   arxiv: "2502.16656"
+  image: media/bumpy-ride.jpg
 - title: "Blending the Worlds: World-Fixed Visual Appearances in Automotive Augmented Reality"
   authors: [Robin Connor Schramm, Markus Sasalovici, Jann Philipp Freiwald, Michael Otto, Melissa Reinelt, Ulrich Schwanecke]
   venue: CHI '25
@@ -22,6 +24,7 @@
   summary: A field study (N=38) of how world-fixed points of interest should be positioned, scaled and rendered in in-car AR, with design guidelines.
   doi: 10.1145/3706598.3713185
   arxiv: "2502.08442"
+  image: media/blending-worlds.jpg
 - title: "Augmented Journeys: Interactive Points of Interest for In-Car Augmented Reality"
   authors: [Robin Connor Schramm, Ginevra Fedrizzi, Markus Sasalovici, Jann Philipp Freiwald, Ulrich Schwanecke]
   venue: CHI '25
@@ -29,6 +32,7 @@
   summary: Passengers explore places along the route with gaze and pinch. A field study (N=21) compares list, timeline and minimap views.
   doi: 10.1145/3706598.3714323
   arxiv: "2502.08437"
+  image: media/augmented-journeys.jpg
 - title: "Move, Connect, Interact: Introducing a Design Space for Cross-Traffic Interaction"
   authors: [Annika Stampf, Markus Sasalovici, Luca-Maxim Meinhardt, Mark Colley, Marcel Giss, Enrico Rukzio]
   venue: IMWUT 8(3)
@@ -42,6 +46,7 @@
   summary: Insights from a participatory workshop on designing in-vehicle and external communication of automated vehicles together.
   doi: 10.1145/3613905.3651086
   arxiv: "2403.19153"
+  image: media/holistic-hmi.jpg
 - title: "Assessing Augmented Reality Selection Techniques for Passengers in Moving Vehicles: A Real-World User Study"
   authors: [Robin Connor Schramm, Markus Sasalovici, Axel Hildebrand, Ulrich Schwanecke]
   venue: AutomotiveUI '23
@@ -49,6 +54,7 @@
   summary: A real-world study (N=22) comparing four ways to select objects outside a moving car. Eye gaze was preferred and performed on par.
   doi: 10.1145/3580585.3607152
   arxiv: "2307.06173"
+  image: media/selection-techniques.jpg
 - title: "In-Car Office: Can HMD-Based AR Alleviate Passenger Motion Sickness?"
   authors: [Markus Sasalovici, Stephan Leenders, Robin Connor Schramm, Jann Philipp Freiwald, Hannes Frederic Botzet, Daniel Keßelheim, Thomas Krach, Christian Winkler]
   venue: AutomotiveUI '23 Adjunct
