@@ -8,8 +8,8 @@
 
   const canvas = document.getElementById('sky');
   const ctx = canvas.getContext('2d');
-  let W, H, narrow, N, dots, stars, box;
-  let mouse = null, shape = null, lastY = scrollY, warp = 0;
+  let W, H, narrow, N, dots, stars;
+  let shape = null, fade = 0;
 
   // Pre-rendered digits are much cheaper than fillText for every particle.
   const sprite = (ch, color) => {
@@ -30,20 +30,27 @@
 
   // Each shape maps particle i at time t to [x, y, alpha, size, hot] in units of the stage radius.
   const shapes = {
-    // A globe of dots and digit "continents" with a tilted orbit.
-    globe: (i, t) => {
-      const ring = N * .22 | 0;
-      if (i < ring) {
-        const a = dots[i].u * TAU + t * (i ? .08 : .6), d = 1.28 + (dots[i].v - .5) * (i ? .08 : 0);
-        const x = Math.cos(a) * d, y = Math.sin(a) * d * .3;
-        const behind = Math.sin(a) < 0 && Math.hypot(x, y) < 1;
-        return [x * .95 - y * .31, x * .31 + y * .95, behind ? 0 : .7, i ? 2 : 11, true];
+    // Hero: a passenger wearing an AR headset, breathing, with markers in view.
+    passenger: (i, t) => {
+      const breath = still ? 0 : Math.sin(t * 1.4);
+      if (i < figure.length) {
+        const p = figure[i];
+        // The chest swells and the head rises a little with each breath.
+        const chest = Math.max(0, 1 - Math.hypot(p.x + .3, p.y - .45) / .65);
+        const lift = -.022 * breath * Math.min(1, Math.max(0, (.9 - p.y) / .7));
+        const x = p.x + (p.x + .42) * chest * .07 * breath;
+        if (p.gear) return [x, p.y + lift, .95, 2.6, true];
+        return [x, p.y + lift, p.edge ? .8 : .28, p.digit ? 7 : p.edge ? 2.4 : 1.8, false];
       }
-      const n = N - ring, k = i - ring, py = 1 - 2 * (k + .5) / n, q = Math.sqrt(1 - py * py), a = k * 2.39996;
-      const px = Math.cos(a) * q, pz = Math.sin(a) * q;
-      const land = Math.sin(3.1 * px + 1.7) + Math.sin(4.3 * py + 2.9 * pz) + Math.sin(3.7 * pz - 2.2 * px) > .55;
-      const [x, y, d] = rotate(px, py, pz, t * .14, .35);
-      return land ? [x, y, .15 + d * .8, 7 + d * 6, false] : [x, y, .08 + d * .3, 2, false];
+      const k = i - figure.length, m = k % 3, u = dots[i].u * TAU, v = dots[i].v;
+      const cx = [.72, 1.02, .8][m], cy = [-.72, -.36, -.02][m] + (still ? 0 : Math.sin(t * .7 + m * 2) * .025);
+      if (k < 150) {
+        const d = k % 3 ? [.11, .09, .075][m] : v * .035;
+        return [cx + Math.cos(u) * d, cy + Math.sin(u) * d, .75, 2, true];
+      }
+      // A faint line of sight from the headset to each marker.
+      if (k < 210) return [.2 + (cx - .34) * v, -.45 + (cy + .45) * v, .3 * v, 1.6, true];
+      return [0, 0, 0, 1, false];
     },
 
     // Publications: an open book whose pages keep turning.
@@ -51,7 +58,7 @@
       const page = i % 4, cols = 18, rows = Math.ceil(N / 4 / cols), k = i / 4 | 0;
       const u = (k % cols + .5) / cols, v = (k / cols | 0) / (rows - 1) * 2 - 1;
       // Pages 0 and 1 lie still; 2 and 3 flip from right to left.
-      const turn = page < 2 ? page * Math.PI : ((t * .28 + (page - 2) * .5) % 1) * Math.PI;
+      const turn = page < 2 ? page * Math.PI : ((t * .08 + (page - 2) * .5) % 1) * Math.PI;
       const lift = Math.sin(u * Math.PI) * .1 + u * Math.sin(turn) * .12;
       const x = Math.cos(turn) * u * 1.25, z = Math.sin(turn) * u * 1.25 + lift;
       const row = k / cols | 0;
@@ -65,7 +72,7 @@
     // Timeline: a double helix; the orange band follows your progress through it.
     helix: (i, t, progress) => {
       const strand = i % 2, k = (i / 2 | 0) / (N / 2), rung = i % 9 === 0;
-      const y = k * 2.6 - 1.3, a = k * TAU * 2.2 + t * .5 + strand * Math.PI;
+      const y = k * 2.6 - 1.3, a = k * TAU * 2.2 + t * .15 + strand * Math.PI;
       const w = rung ? dots[i].u * 2 - 1 : 1;
       const [x, , d] = rotate(Math.cos(a) * .55 * w, 0, Math.sin(a) * .55 * w, 0, 0);
       const now = Math.abs(k - progress) < .05;
@@ -75,18 +82,18 @@
     // Projects: a car on the road with AR markers floating past.
     car: (i, t) => {
       const u = dots[i].u, v = dots[i].v, part = i / N;
-      const drive = still ? 0 : Math.sin(t * 7) * .006;
+      const drive = still ? 0 : Math.sin(t * 2) * .004;
       if (part < .42) {
         const [x, y] = along(body, i / (N * .42));
         return [x, y + drive + (v - .5) * .015, .85, i % 6 ? 2.4 : 8, false];
       }
       if (part < .64) {
         const wheel = i % 2 ? .66 : -.66, spoke = i % 3 === 0;
-        const d = spoke ? v * .24 : .24, a = spoke ? (i % 5) * TAU / 5 + t * 6 : u * TAU + t * 6;
+        const d = spoke ? v * .24 : .24, a = spoke ? (i % 5) * TAU / 5 + t * 1.5 : u * TAU + t * 1.5;
         return [wheel + Math.cos(a) * d, .36 + Math.sin(a) * d, .8, 2.4, false];
       }
-      if (part < .84) return [((u * 3.4 - t * 1.4) % 3.4 + 3.4) % 3.4 - 1.7, .63 + v * v * .3, .2 + v * .4, v > .8 ? 7 : 2, false];
-      const m = i % 3, cx = ((m * 1.15 - t * .35) % 3.45 + 3.45) % 3.45 - 1.7, cy = -.78 + m * .09;
+      if (part < .84) return [((u * 3.4 - t * .3) % 3.4 + 3.4) % 3.4 - 1.7, .63 + v * v * .3, .2 + v * .4, v > .8 ? 7 : 2, false];
+      const m = i % 3, cx = ((m * 1.15 - t * .1) % 3.45 + 3.45) % 3.45 - 1.7, cy = -.78 + m * .09;
       const a = u * TAU, d = i % 4 ? .15 : v * .06;
       return [cx + Math.cos(a) * d, cy + Math.sin(a) * d, Math.max(0, 1 - Math.abs(cx) / 1.6), 2.4, true];
     },
@@ -95,9 +102,9 @@
     number: (i, t) => {
       if (i < numberDots.length) {
         const p = numberDots[i];
-        return [p[0] + Math.sin(t * 2 + i) * .006, p[1] + Math.cos(t * 2 + i) * .006, .9, i % 4 ? 3.6 : 9, false];
+        return [p[0] + Math.sin(t * .6 + i) * .004, p[1] + Math.cos(t * .6 + i) * .004, .9, i % 4 ? 3.6 : 9, false];
       }
-      const second = i % 2, a = dots[i].u * TAU + t * (second ? .2 : -.14), d = 1.15 + second * .16 + dots[i].v * .05;
+      const second = i % 2, a = dots[i].u * TAU + t * (second ? .05 : -.035), d = 1.15 + second * .16 + dots[i].v * .05;
       const x = Math.cos(a) * d, y = Math.sin(a) * d * .42, c = second ? .9 : -.9;
       return [x * Math.cos(c * .4) - y * Math.sin(c * .4), x * Math.sin(c * .4) + y * Math.cos(c * .4), .55, 2, !second];
     }
@@ -115,6 +122,35 @@
     const k = d / lengths[i];
     return [line[i][0] + (line[i + 1][0] - line[i][0]) * k, line[i][1] + (line[i + 1][1] - line[i][1]) * k];
   };
+
+  // Draw a seated passenger in profile on a hidden canvas and turn it into dot targets.
+  const figure = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 240;
+    const x = c.getContext('2d');
+    x.setTransform(100, 0, 0, 100, 120, 120);
+    const path = (color, d) => { x.fillStyle = color; x.fill(new Path2D(d)); };
+    // Seat back, then head and body facing right.
+    path('#0f0', 'M-.98 -.2 Q-.82 -.32 -.74 -.16 L-.5 1.1 L-.76 1.1 Z');
+    path('#000', 'M-.2 -.86 C.12 -.86 .28 -.66 .27 -.46 L.36 -.28 Q.36 -.24 .28 -.23 L.27 -.1 Q.25 0 .1 -.02 L0 -.03 L.03 .14 C.3 .22 .4 .48 .34 .72 L.72 .8 Q.86 .84 .84 .96 L.8 1.1 L-.55 1.1 C-.68 .7 -.66 .28 -.34 .13 L-.32 -.1 C-.5 -.2 -.58 -.4 -.54 -.56 C-.5 -.76 -.38 -.86 -.2 -.86 Z');
+    // Headset: visor over the eyes and its strap.
+    path('#f00', 'M.06 -.6 L.33 -.59 Q.4 -.57 .4 -.48 L.39 -.39 Q.37 -.33 .28 -.34 L.07 -.36 Z');
+    path('#f00', 'M-.54 -.57 L.08 -.56 L.08 -.47 L-.55 -.48 Z');
+    const data = x.getImageData(0, 0, 240, 240).data;
+    const at = (px, py) => {
+      const o = (py * 240 + px) * 4;
+      return data[o + 3] < 128 ? 0 : data[o] > 128 ? 2 : data[o + 1] > 128 ? 3 : 1;
+    };
+    const out = [], fr = rng(5);
+    for (let py = 4; py < 236; py += 3) for (let px = 4; px < 236; px += 3) {
+      const v = at(px, py);
+      if (!v) continue;
+      const edge = at(px - 3, py) !== v || at(px + 3, py) !== v || at(px, py - 3) !== v || at(px, py + 3) !== v;
+      if (v === 1 && !edge && fr() > .4) continue;
+      if (v === 3 && fr() > .35) continue;
+      out.push({ x: (px - 120) / 100, y: (py - 120) / 100, edge, gear: v === 2, digit: v === 1 && !edge && fr() > .82 });
+    }
+    return out;
+  })();
 
   // Rasterise the review total and keep the filled pixels as dot targets.
   let numberDots = [];
@@ -134,63 +170,46 @@
 
   // Where the shape sits: right of the text on wide screens, top or centre on phones.
   const stage = () => {
-    if (!narrow) {
-      const left = Math.max(24, (W - 1152) / 2) + 670;
-      const space = W - left;
-      return { x: left + space / 2, y: H / 2 + 20, r: Math.min(space * .37, H * .36), a: 1 };
-    }
-    const hero = shape === 'globe';
-    return { x: W / 2, y: hero ? H * .27 : H / 2, r: W * (hero ? .3 : .38), a: hero ? 1 : .22 };
+    const hero = shape === 'passenger';
+    if (narrow) return { x: W / 2, y: H * .27, r: Math.min(W * .34, H * .19), a: hero ? 1 : 0 };
+    const left = Math.max(24, (W - 1152) / 2) + 670;
+    const space = W - left;
+    return hero
+      ? { x: left + space / 2, y: H / 2 + 20, r: Math.min(space * .34, H * .3), a: 1 }
+      : { x: left + space / 2, y: H * .5, r: Math.min(space * .2, 110), a: .45 };
   };
 
   const frame = time => {
     const t = still ? 0 : time / 1000;
     const section = current();
-    if (section.dataset.shape !== shape) {
-      const first = shape === null;
-      shape = section.dataset.shape;
-      // Burst apart, then let the springs pull everything into the new shape.
-      if (!still && !first) for (const d of dots) {
-        const a = Math.random() * TAU, f = 4 + Math.random() * 16;
-        d.vx += Math.cos(a) * f; d.vy += Math.sin(a) * f;
-      }
-    }
+    // Fade the old shape out, swap, fade the new one in. Nothing flies across the page.
+    const changing = section.dataset.shape !== shape;
+    fade = still ? 1 : changing ? fade - .06 : Math.min(1, fade + .03);
+    const swap = changing && (still || fade <= 0);
+    if (swap) { shape = section.dataset.shape; fade = still ? 1 : 0; }
     const rect = section.getBoundingClientRect();
     const progress = Math.min(1, Math.max(0, (H * .5 - rect.top) / rect.height));
-    const goal = stage();
-    for (const k of ['x', 'y', 'r', 'a']) box[k] = still ? goal[k] : box[k] + (goal[k] - box[k]) * .07;
+    const box = stage();
 
-    // Stars stretch into streaks while scrolling.
-    warp = still ? 0 : warp * .9 + (scrollY - lastY) * .1;
-    lastY = scrollY;
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = INK;
     for (const s of stars) {
-      const x = (s.x * W + t * s.z * 4) % W, y = ((s.y * H - scrollY * s.z * .15) % H + H) % H;
-      ctx.globalAlpha = .08 + s.z * .22;
-      ctx.fillRect(x, y, s.z * 2, s.z * 2 + Math.min(Math.abs(warp) * s.z * 3, 90));
+      ctx.globalAlpha = .05 + s.z * .14;
+      ctx.fillRect(s.x * W, ((s.y * H - scrollY * s.z * .08) % H + H) % H, s.z * 1.8, s.z * 1.8);
     }
 
+    const scale = Math.min(1, box.r / 260 + .25);
     for (let i = 0; i < N; i++) {
       const d = dots[i], [sx, sy, alpha, size, hot] = shapes[shape](i, t, progress);
-      let tx = box.x + sx * box.r, ty = box.y + sy * box.r;
-      if (mouse) {
-        const dx = d.x - mouse.x, dy = d.y - mouse.y, m = Math.hypot(dx, dy);
-        if (m < 90 && m > 0) { d.vx += dx / m * (90 - m) * .05; d.vy += dy / m * (90 - m) * .05; }
-      }
-      if (still) { d.x = tx; d.y = ty; d.alpha = alpha; }
-      else {
-        d.vx = (d.vx + (tx - d.x) * d.k) * .82; d.vy = (d.vy + (ty - d.y) * d.k) * .82;
-        d.x += d.vx; d.y += d.vy;
-        d.alpha += (alpha - d.alpha) * .08;
-      }
-      ctx.globalAlpha = d.alpha * box.a;
-      const s = size * Math.min(1, box.r / 200 + .25);
-      if (size > 6 && i) ctx.drawImage(glyphs[hot ? 1 : 0][d.ch], d.x - s / 2 - 1, d.y - s / 2 - 1, s + 3, s + 3);
+      const tx = box.x + sx * box.r, ty = box.y + sy * box.r;
+      if (still || swap || d.x === undefined) { d.x = tx; d.y = ty; }
+      else { d.x += (tx - d.x) * .12; d.y += (ty - d.y) * .12; }
+      ctx.globalAlpha = alpha * box.a * Math.max(0, fade);
+      const s = size * scale;
+      if (size > 6) ctx.drawImage(glyphs[hot ? 1 : 0][d.ch], d.x - s / 2 - 1, d.y - s / 2 - 1, s + 3, s + 3);
       else {
         ctx.fillStyle = hot ? ACCENT : INK;
-        if (size > 6) { ctx.beginPath(); ctx.arc(d.x, d.y, s / 2, 0, TAU); ctx.fill(); }
-        else ctx.fillRect(d.x, d.y, s, s);
+        ctx.fillRect(d.x, d.y, s, s);
       }
     }
     ctx.globalAlpha = 1;
@@ -201,14 +220,14 @@
     W = innerWidth; H = innerHeight; narrow = W < 1000;
     canvas.width = W * ratio; canvas.height = H * ratio;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    N = narrow ? 900 : 1600;
+    N = 1400;
     const sr = rng(7);
-    stars = Array.from({ length: Math.round(W * H / 7000) }, () => ({ x: sr(), y: sr(), z: .2 + sr() * .8 }));
-    // Particles start scattered and assemble on load.
-    dots = Array.from({ length: N }, () => ({ x: r() * W, y: r() * H, vx: 0, vy: 0, alpha: 0, u: r(), v: r(), k: .012 + r() * .03, ch: r() < .5 ? 0 : 1 }));
+    stars = Array.from({ length: Math.round(W * H / 14000) }, () => ({ x: sr(), y: sr(), z: .2 + sr() * .8 }));
+    // The figure needs one dot per sample point, plus its markers.
+    N = Math.max(N, figure.length + 210);
+    dots = Array.from({ length: N }, () => ({ u: r(), v: r(), ch: r() < .5 ? 0 : 1 }));
     numberDots = sampleNumber(document.querySelector('[data-number]')?.dataset.number || '');
-    shape = null; shape = current().dataset.shape;
-    box = stage();
+    shape = current().dataset.shape;
   };
 
   let width = innerWidth;
@@ -217,8 +236,6 @@
     else if (innerHeight !== H) { H = innerHeight; canvas.height = H * Math.min(devicePixelRatio || 1, 2); ctx.setTransform(canvas.width / W, 0, 0, canvas.width / W, 0, 0); }
     if (still) frame(0);
   });
-  addEventListener('pointermove', e => { mouse = e.pointerType === 'mouse' ? { x: e.clientX, y: e.clientY } : null; });
-  document.documentElement.addEventListener('pointerleave', () => { mouse = null; });
   resize();
   if (still) { frame(0); addEventListener('scroll', () => frame(0), { passive: true }); }
   else requestAnimationFrame(function loop(time) { frame(time); requestAnimationFrame(loop); });
