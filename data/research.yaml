@@ -1,5 +1,5 @@
 # Research themes. `papers` are DOIs from publications.yaml.
-- title: Interaction in moving vehicles
+- title: XR Interactions in moving vehicles
   summary: How vehicle motion affects spatial input, and which selection techniques hold up on real roads.
   papers: [10.1145/3706598.3714077, 10.1145/3580585.3607152]
 - title: World-fixed AR for passengers

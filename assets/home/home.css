@@ -82,10 +82,10 @@ footer { padding-top:80px; padding-bottom:40px; font-size:13px; color:var(--mute
 .js .reveal { opacity:0; transform:translateY(14px); transition:opacity .6s,transform .6s; }
 .js .reveal.in { opacity:1; transform:none; }
 @media (max-width:760px) {
-  .hero { grid-template-columns:minmax(0,1fr); min-height:0; padding-top:8px; gap:8px; }
+  .hero { grid-template-columns:minmax(0,1fr); min-height:0; padding-top:24px; gap:8px; }
   .hero { position:relative; }
-  /* Sized so the drawing's top and bottom line up with the 112px portrait. */
-  #figure { position:absolute; top:-6px; right:0; height:136px; width:auto; }
+  /* Sized so the drawn head and shoulders span exactly the height of the 112px portrait. */
+  #figure { position:absolute; top:2px; right:0; height:143px; width:auto; }
   .pub { grid-template-columns:104px minmax(0,1fr); column-gap:12px; }
   .js .nav { align-items:center; padding-top:8px; padding-bottom:8px; }
   .js .menu { display:grid; place-content:center; gap:5px; width:44px; height:44px; margin-right:-12px; border:0; border-radius:8px; background:none; color:inherit; cursor:pointer; }
