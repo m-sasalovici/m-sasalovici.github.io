@@ -42,7 +42,9 @@
   authors: [Annika Stampf, Markus Sasalovici, Enrico Rukzio]
   venue: CHI '25 Workshop on Scaling Distributed Collaboration in Mixed Reality
   date: "2025-04"
-  summary: A position paper on collaboration between road users in mixed reality.
+  summary: A position paper on how road users can start and sustain collaboration in mixed reality, proposing a study with a VR cross-traffic karaoke prototype.
+  url: https://www.blendedrealities.org/wp-content/uploads/2025/04/CHI_2025_W12_sub14_AnnikaStampf-MarkusSasalovici.pdf
+  image: media/mr-collaboration.jpg
 - title: "Move, Connect, Interact: Introducing a Design Space for Cross-Traffic Interaction"
   authors: [Annika Stampf, Markus Sasalovici, Luca-Maxim Meinhardt, Mark Colley, Marcel Giss, Enrico Rukzio]
   venue: IMWUT 8(3), 2024

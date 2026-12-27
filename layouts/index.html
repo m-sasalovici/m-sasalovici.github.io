@@ -1,6 +1,6 @@
 {{- $pubs := hugo.Data.publications }}
 {{- $events := slice }}
-{{- range $pubs }}{{ $url := "" }}{{ with .doi }}{{ $url = printf "https://doi.org/%s" . }}{{ end }}{{ $events = $events | append (dict "type" "publication" "date" .date "title" .title "place" .venue "url" $url) }}{{ end }}
+{{- range $pubs }}{{ $url := or .url "" }}{{ with .doi }}{{ $url = printf "https://doi.org/%s" . }}{{ end }}{{ $events = $events | append (dict "type" "publication" "date" .date "title" .title "place" .venue "url" $url) }}{{ end }}
 {{- range hugo.Data.timeline }}{{ $events = $events | append . }}{{ end }}
 {{- $events = sort $events "date" "desc" }}
 {{- $types := slice }}
@@ -93,12 +93,13 @@
       {{- end }}
       <div>
         <p class="venue">{{ $p.venue }}{{ with $p.award }} <span class="award">★ {{ . }}</span>{{ end }}</p>
-        <h3>{{ if $p.doi }}<a href="https://doi.org/{{ $p.doi }}">{{ $p.title }}</a>{{ else }}{{ $p.title }}{{ end }}</h3>
+        {{- $link := or $p.url "" }}{{ with $p.doi }}{{ $link = printf "https://doi.org/%s" . }}{{ end }}
+        <h3>{{ if $link }}<a href="{{ $link }}">{{ $p.title }}</a>{{ else }}{{ $p.title }}{{ end }}</h3>
         <p class="authors">{{ range $j, $a := $p.authors }}{{ if $j }}, {{ end }}{{ if eq $a site.Params.author }}<strong>{{ $a }}</strong>{{ else }}{{ $a }}{{ end }}{{ end }}</p>
         <p>{{ $p.summary }}</p>
-        {{- if or $p.doi $p.arxiv }}
+        {{- if or $link $p.arxiv }}
         <p class="links">
-          {{- with $p.doi }}<a href="https://doi.org/{{ . }}">Paper</a>{{ end }}
+          {{- with $link }}<a href="{{ . }}">Paper</a>{{ end }}
           {{- with $p.arxiv }} <a href="https://arxiv.org/abs/{{ . }}">arXiv</a>{{ end }}
         </p>
         {{- end }}
