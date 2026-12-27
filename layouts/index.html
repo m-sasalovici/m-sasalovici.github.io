@@ -42,7 +42,7 @@
 </header>
 
 <main id="top">
-  <section class="hero" data-shape="passenger">
+  <section class="hero">
     <div class="intro">
       <img class="portrait" src="{{ "picture.jpeg" | relURL }}" alt="Portrait of {{ site.Title }}" width="112" height="112">
       <h1>{{ site.Title }}</h1>
@@ -54,9 +54,10 @@
         {{- end }}
       </p>
     </div>
+    <canvas id="figure" role="img" aria-label="Animation of a person in an AR headset selecting targets with gaze and pinch, then being measured by multimodal sensors"></canvas>
   </section>
 
-  <section id="publications" data-shape="book">
+  <section id="publications">
     <h2>Publications</h2>
     {{- range $i, $p := $pubs }}
     <article class="pub reveal{{ if not (or $p.image $p.video $p.youtube) }} plain{{ end }}">
@@ -85,7 +86,7 @@
     {{- end }}
   </section>
 
-  <section id="timeline" data-shape="helix">
+  <section id="timeline">
     <h2>Timeline</h2>
     <div class="filters" role="group" aria-label="Filter timeline">
       <button data-f="all" aria-pressed="true">All</button>
@@ -110,7 +111,7 @@
     {{- end }}
   </section>
 
-  <section id="projects" data-shape="car">
+  <section id="projects">
     <h2>Projects</h2>
     <div class="grid">
       {{- range site.Data.projects }}
@@ -124,7 +125,7 @@
   </section>
 
   {{- if or $reviews $draft }}
-  <section id="reviews" data-shape="number" data-number="{{ $n := 0 }}{{ range $reviews }}{{ $n = add $n .count }}{{ end }}{{ $n }}">
+  <section id="reviews">
     <h2>Community service: peer reviews</h2>
     {{- if $reviews }}
     {{- $total := 0 }}{{ range $reviews }}{{ $total = add $total .count }}{{ end }}

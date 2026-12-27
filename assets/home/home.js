@@ -1,244 +1,176 @@
 (() => {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const INK = '#161618', ACCENT = '#b8480f', TAU = Math.PI * 2;
+  const INK = '22,22,24', ACCENT = '184,72,15', TAU = Math.PI * 2;
+  const ink = a => `rgba(${INK},${a})`, accent = a => `rgba(${ACCENT},${a})`;
+  const clamp = v => Math.min(1, Math.max(0, v));
+  const ease = v => { v = clamp(v); return v * v * (3 - 2 * v); };
 
-  // Seeded so every visit looks the same.
-  const rng = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const r = rng(11);
-
-  const canvas = document.getElementById('sky');
-  const ctx = canvas.getContext('2d');
-  let W, H, narrow, N, dots, stars;
-  let shape = null, fade = 0;
-
-  // Pre-rendered digits are much cheaper than fillText for every particle.
-  const sprite = (ch, color) => {
-    const c = document.createElement('canvas'); c.width = c.height = 32;
-    const x = c.getContext('2d');
-    x.fillStyle = color; x.font = '28px ui-monospace,monospace'; x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.fillText(ch, 16, 17);
-    return c;
-  };
-  const glyphs = [[sprite('0', INK), sprite('1', INK)], [sprite('0', ACCENT), sprite('1', ACCENT)]];
-
-  // 3D rotation (spin about y, tilt about x) with a depth value in 0..1.
-  const rotate = (x, y, z, spin, tilt) => {
-    const c = Math.cos(spin), s = Math.sin(spin), x1 = x * c - z * s, z1 = x * s + z * c;
-    const tc = Math.cos(tilt), ts = Math.sin(tilt);
-    return [x1, y * tc - z1 * ts, (y * ts + z1 * tc + 1) / 2];
+  const fit = canvas => {
+    const d = Math.min(devicePixelRatio || 1, 2), w = canvas.clientWidth, h = canvas.clientHeight;
+    canvas.width = w * d; canvas.height = h * d;
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    return { ctx, w, h };
   };
 
-  // Each shape maps particle i at time t to [x, y, alpha, size, hot] in units of the stage radius.
-  const shapes = {
-    // Hero: a passenger wearing an AR headset, breathing, with markers in view.
-    passenger: (i, t) => {
-      const breath = still ? 0 : Math.sin(t * 1.4);
-      if (i < figure.length) {
-        const p = figure[i];
-        // The chest swells and the head rises a little with each breath.
-        const chest = Math.max(0, 1 - Math.hypot(p.x + .3, p.y - .45) / .65);
-        const lift = -.022 * breath * Math.min(1, Math.max(0, (.9 - p.y) / .7));
-        const x = p.x + (p.x + .42) * chest * .07 * breath;
-        if (p.gear) return [x, p.y + lift, .95, 2.6, true];
-        return [x, p.y + lift, p.edge ? .8 : .28, p.digit ? 7 : p.edge ? 2.4 : 1.8, false];
-      }
-      const k = i - figure.length, m = k % 3, u = dots[i].u * TAU, v = dots[i].v;
-      const cx = [.72, 1.02, .8][m], cy = [-.72, -.36, -.02][m] + (still ? 0 : Math.sin(t * .7 + m * 2) * .025);
-      if (k < 150) {
-        const d = k % 3 ? [.11, .09, .075][m] : v * .035;
-        return [cx + Math.cos(u) * d, cy + Math.sin(u) * d, .75, 2, true];
-      }
-      // A faint line of sight from the headset to each marker.
-      if (k < 210) return [.2 + (cx - .34) * v, -.45 + (cy + .45) * v, .3 * v, 1.6, true];
-      return [0, 0, 0, 1, false];
-    },
-
-    // Publications: an open book whose pages keep turning.
-    book: (i, t) => {
-      const page = i % 4, cols = 18, rows = Math.ceil(N / 4 / cols), k = i / 4 | 0;
-      const u = (k % cols + .5) / cols, v = (k / cols | 0) / (rows - 1) * 2 - 1;
-      // Pages 0 and 1 lie still; 2 and 3 flip from right to left.
-      const turn = page < 2 ? page * Math.PI : ((t * .08 + (page - 2) * .5) % 1) * Math.PI;
-      const lift = Math.sin(u * Math.PI) * .1 + u * Math.sin(turn) * .12;
-      const x = Math.cos(turn) * u * 1.25, z = Math.sin(turn) * u * 1.25 + lift;
-      const row = k / cols | 0;
-      const edge = row === 0 || row === rows - 1 || k % cols === cols - 1 || (page < 2 && k % cols === 0);
-      const text = row % 3 === 1 && u > .08 && u < .9 && Math.sin(k * 12.9898) > -.8;
-      // The bow of the paper is what makes it read as an open book.
-      const y = v * .78 - Math.sin(u * Math.PI * .85) * .2 - z * .45 + .15;
-      return [x, y, edge ? .85 : text ? .65 : .05, text && k % 7 === 0 ? 7 : 2.6, page > 1 && edge];
-    },
-
-    // Timeline: a double helix; the orange band follows your progress through it.
-    helix: (i, t, progress) => {
-      const strand = i % 2, k = (i / 2 | 0) / (N / 2), rung = i % 9 === 0;
-      const y = k * 2.6 - 1.3, a = k * TAU * 2.2 + t * .15 + strand * Math.PI;
-      const w = rung ? dots[i].u * 2 - 1 : 1;
-      const [x, , d] = rotate(Math.cos(a) * .55 * w, 0, Math.sin(a) * .55 * w, 0, 0);
-      const now = Math.abs(k - progress) < .05;
-      return [x, y, .15 + d * .75, now ? 9 : i % 7 ? 2.2 : 8, now];
-    },
-
-    // Projects: a car on the road with AR markers floating past.
-    car: (i, t) => {
-      const u = dots[i].u, v = dots[i].v, part = i / N;
-      const drive = still ? 0 : Math.sin(t * 2) * .004;
-      if (part < .42) {
-        const [x, y] = along(body, i / (N * .42));
-        return [x, y + drive + (v - .5) * .015, .85, i % 6 ? 2.4 : 8, false];
-      }
-      if (part < .64) {
-        const wheel = i % 2 ? .66 : -.66, spoke = i % 3 === 0;
-        const d = spoke ? v * .24 : .24, a = spoke ? (i % 5) * TAU / 5 + t * 1.5 : u * TAU + t * 1.5;
-        return [wheel + Math.cos(a) * d, .36 + Math.sin(a) * d, .8, 2.4, false];
-      }
-      if (part < .84) return [((u * 3.4 - t * .3) % 3.4 + 3.4) % 3.4 - 1.7, .63 + v * v * .3, .2 + v * .4, v > .8 ? 7 : 2, false];
-      const m = i % 3, cx = ((m * 1.15 - t * .1) % 3.45 + 3.45) % 3.45 - 1.7, cy = -.78 + m * .09;
-      const a = u * TAU, d = i % 4 ? .15 : v * .06;
-      return [cx + Math.cos(a) * d, cy + Math.sin(a) * d, Math.max(0, 1 - Math.abs(cx) / 1.6), 2.4, true];
-    },
-
-    // Reviews: the total, written in dots, inside two orbits.
-    number: (i, t) => {
-      if (i < numberDots.length) {
-        const p = numberDots[i];
-        return [p[0] + Math.sin(t * .6 + i) * .004, p[1] + Math.cos(t * .6 + i) * .004, .9, i % 4 ? 3.6 : 9, false];
-      }
-      const second = i % 2, a = dots[i].u * TAU + t * (second ? .05 : -.035), d = 1.15 + second * .16 + dots[i].v * .05;
-      const x = Math.cos(a) * d, y = Math.sin(a) * d * .42, c = second ? .9 : -.9;
-      return [x * Math.cos(c * .4) - y * Math.sin(c * .4), x * Math.sin(c * .4) + y * Math.cos(c * .4), .55, 2, !second];
+  // Quiet star field with slight scroll parallax.
+  const sky = document.getElementById('sky');
+  let seed = 7;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const stars = Array.from({ length: 110 }, () => ({ x: rand(), y: rand(), z: .2 + rand() * .8 }));
+  let s;
+  const drawSky = () => {
+    s.ctx.clearRect(0, 0, s.w, s.h);
+    for (const p of stars) {
+      s.ctx.fillStyle = ink(.05 + p.z * .14);
+      s.ctx.fillRect(p.x * s.w, ((p.y * s.h - scrollY * p.z * .08) % s.h + s.h) % s.h, p.z * 1.8, p.z * 1.8);
     }
   };
 
-  // Car outline as a polyline, sampled evenly by length.
-  const body = [[-1.15, .36], [-1.18, .08], [-.98, -.04], [-.66, -.08], [-.36, -.42], [.3, -.42], [.66, -.08], [1.1, .02], [1.2, .2], [1.16, .36],
-    [.94, .36], [.86, .14], [.66, .06], [.46, .14], [.38, .36], [-.38, .36], [-.46, .14], [-.66, .06], [-.86, .14], [-.94, .36], [-1.15, .36],
-    [-.98, -.04], [-.66, -.08], [.66, -.08], [.02, -.09], [.02, -.42]];
-  const lengths = body.slice(1).map((p, i) => Math.hypot(p[0] - body[i][0], p[1] - body[i][1]));
-  const total = lengths.reduce((a, b) => a + b);
-  const along = (line, f) => {
-    let d = f * total, i = 0;
-    while (i < lengths.length - 1 && d > lengths[i]) d -= lengths[i++];
-    const k = d / lengths[i];
-    return [line[i][0] + (line[i + 1][0] - line[i][0]) * k, line[i][1] + (line[i + 1][1] - line[i][1]) * k];
+  // The hero figure is drawn in a 600 x 540 coordinate space.
+  const figure = document.getElementById('figure');
+  let f, ctx;
+
+  // Lines made of round dots.
+  const dotted = (path, color, size = 2.4, gap = 6, offset = 0) => {
+    ctx.strokeStyle = color; ctx.lineWidth = size; ctx.lineCap = 'round';
+    ctx.setLineDash([.01, gap]); ctx.lineDashOffset = offset;
+    ctx.stroke(path);
+    ctx.setLineDash([]);
+  };
+  const disc = (x, y, r, color) => { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); };
+  const circle = (x, y, r) => { const p = new Path2D(); p.arc(x, y, r, 0, TAU); return p; };
+  const text = (t, x, y, color, size = 13, align = 'left') => {
+    ctx.fillStyle = color; ctx.font = `500 ${size}px Inter,-apple-system,"Segoe UI",sans-serif`;
+    ctx.textAlign = align; ctx.fillText(t, x, y);
   };
 
-  // Draw a seated passenger in profile on a hidden canvas and turn it into dot targets.
-  const figure = (() => {
-    const c = document.createElement('canvas'); c.width = c.height = 240;
-    const x = c.getContext('2d');
-    x.setTransform(100, 0, 0, 100, 120, 120);
-    const path = (color, d) => { x.fillStyle = color; x.fill(new Path2D(d)); };
-    // Seat back, then head and body facing right.
-    path('#0f0', 'M-.98 -.2 Q-.82 -.32 -.74 -.16 L-.5 1.1 L-.76 1.1 Z');
-    path('#000', 'M-.2 -.86 C.12 -.86 .28 -.66 .27 -.46 L.36 -.28 Q.36 -.24 .28 -.23 L.27 -.1 Q.25 0 .1 -.02 L0 -.03 L.03 .14 C.3 .22 .4 .48 .34 .72 L.72 .8 Q.86 .84 .84 .96 L.8 1.1 L-.55 1.1 C-.68 .7 -.66 .28 -.34 .13 L-.32 -.1 C-.5 -.2 -.58 -.4 -.54 -.56 C-.5 -.76 -.38 -.86 -.2 -.86 Z');
-    // Headset: visor over the eyes and its strap.
-    path('#f00', 'M.06 -.6 L.33 -.59 Q.4 -.57 .4 -.48 L.39 -.39 Q.37 -.33 .28 -.34 L.07 -.36 Z');
-    path('#f00', 'M-.54 -.57 L.08 -.56 L.08 -.47 L-.55 -.48 Z');
-    const data = x.getImageData(0, 0, 240, 240).data;
-    const at = (px, py) => {
-      const o = (py * 240 + px) * 4;
-      return data[o + 3] < 128 ? 0 : data[o] > 128 ? 2 : data[o + 1] > 128 ? 3 : 1;
-    };
-    const out = [], fr = rng(5);
-    for (let py = 4; py < 236; py += 3) for (let px = 4; px < 236; px += 3) {
-      const v = at(px, py);
-      if (!v) continue;
-      const edge = at(px - 3, py) !== v || at(px + 3, py) !== v || at(px, py - 3) !== v || at(px, py + 3) !== v;
-      if (v === 1 && !edge && fr() > .4) continue;
-      if (v === 3 && fr() > .35) continue;
-      out.push({ x: (px - 120) / 100, y: (py - 120) / 100, edge, gear: v === 2, digit: v === 1 && !edge && fr() > .82 });
-    }
-    return out;
-  })();
+  const head = new Path2D('M172 305C170 272 122 255 112 198C102 128 150 82 214 82C276 82 312 122 312 176L314 190C318 204 334 222 338 232Q340 241 326 242L317 244Q320 256 311 261Q318 268 309 274Q314 300 290 306Q268 310 246 301C243 320 246 336 254 346');
+  const back = new Path2D('M172 305C174 332 162 346 128 360C78 382 54 430 48 505');
+  const chest = new Path2D('M254 346C292 362 318 392 324 442C326 466 326 486 328 505');
+  const strap = new Path2D('M114 182C160 170 215 170 268 178M114 200C160 189 215 188 268 196');
+  const visor = new Path2D('M268 168C296 160 330 162 344 174C354 186 354 208 344 218C334 226 320 220 308 220C292 221 276 224 268 214C262 204 262 180 268 168Z');
 
-  // Rasterise the review total and keep the filled pixels as dot targets.
-  let numberDots = [];
-  const sampleNumber = text => {
-    const c = document.createElement('canvas'); c.width = 300; c.height = 200;
-    const x = c.getContext('2d');
-    x.font = 'bold 170px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 150, 108);
-    const data = x.getImageData(0, 0, 300, 200).data, hits = [];
-    for (let py = 0; py < 200; py += 5) for (let px = 0; px < 300; px += 5) {
-      if (data[(py * 300 + px) * 4 + 3] > 128) hits.push([(px - 150) / 135, (py - 105) / 135]);
-    }
-    return hits.slice(0, N * .7 | 0);
+  const person = breath => {
+    ctx.save();
+    ctx.translate(0, -breath * 2);
+    dotted(head, ink(.8), 2.6, 5.5);
+    dotted(strap, ink(.35), 2, 5);
+    ctx.fillStyle = accent(.1); ctx.fill(visor);
+    dotted(visor, accent(1), 3, 5);
+    ctx.restore();
+    // Shoulders widen very slightly with each breath.
+    ctx.save();
+    ctx.translate(200, 505); ctx.scale(1 + breath * .012, 1 + breath * .018); ctx.translate(-200, -505);
+    dotted(back, ink(.8), 2.6, 5.5);
+    dotted(chest, ink(.8), 2.6, 5.5);
+    ctx.restore();
   };
 
-  const sections = [...document.querySelectorAll('[data-shape]')];
-  const current = () => sections.reduce((a, s) => s.getBoundingClientRect().top < H * .55 ? s : a, sections[0]);
-
-  // Where the shape sits: right of the text on wide screens, top or centre on phones.
-  const stage = () => {
-    const hero = shape === 'passenger';
-    if (narrow) return { x: W / 2, y: H * .27, r: Math.min(W * .34, H * .19), a: hero ? 1 : 0 };
-    const left = Math.max(24, (W - 1152) / 2) + 670;
-    const space = W - left;
-    return hero
-      ? { x: left + space / 2, y: H / 2 + 20, r: Math.min(space * .34, H * .3), a: 1 }
-      : { x: left + space / 2, y: H * .5, r: Math.min(space * .2, 110), a: .45 };
+  // A hand reaching out; `pinch` moves thumb and index finger together.
+  const hand = pinch => {
+    const open = (1 - pinch) * 17;
+    const p = new Path2D();
+    p.moveTo(318, 492); p.bezierCurveTo(350, 478, 372, 452, 398, 428);          // forearm, lower edge
+    p.moveTo(312, 444); p.bezierCurveTo(338, 438, 362, 414, 384, 400);          // forearm, upper edge
+    p.bezierCurveTo(402, 374, 428, 356 - open, 462, 374 - open + pinch * 3);    // index finger
+    p.moveTo(398, 428); p.bezierCurveTo(424, 424, 448, 410 + open, 462, 380 + open - pinch * 3); // thumb
+    p.moveTo(408, 379); p.bezierCurveTo(436, 372, 448, 386, 438, 396);          // curled fingers
+    p.moveTo(414, 396); p.bezierCurveTo(436, 394, 440, 408, 426, 414);
+    dotted(p, ink(.8), 2.6, 5.5);
   };
 
-  const frame = time => {
-    const t = still ? 0 : time / 1000;
-    const section = current();
-    // Fade the old shape out, swap, fade the new one in. Nothing flies across the page.
-    const changing = section.dataset.shape !== shape;
-    fade = still ? 1 : changing ? fade - .06 : Math.min(1, fade + .03);
-    const swap = changing && (still || fade <= 0);
-    if (swap) { shape = section.dataset.shape; fade = still ? 1 : 0; }
-    const rect = section.getBoundingClientRect();
-    const progress = Math.min(1, Math.max(0, (H * .5 - rect.top) / rect.height));
-    const box = stage();
+  const targets = [{ x: 468, y: 92, r: 26 }, { x: 538, y: 214, r: 31 }, { x: 440, y: 284, r: 22 }];
+  const STEP = 2.8;
 
-    ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = INK;
-    for (const s of stars) {
-      ctx.globalAlpha = .05 + s.z * .14;
-      ctx.fillRect(s.x * W, ((s.y * H - scrollY * s.z * .08) % H + H) % H, s.z * 1.8, s.z * 1.8);
-    }
+  const selecting = (t, alpha) => {
+    ctx.globalAlpha = alpha;
+    const i = Math.floor(t / STEP) % 3, k = t % STEP;
+    const from = targets[(i + 2) % 3], to = targets[i], m = ease(k / .8);
+    const gx = from.x + (to.x - from.x) * m, gy = from.y + (to.y - from.y) * m;
+    const pinch = ease((k - 1.15) / .3) * (1 - ease((k - 2.1) / .4));
+    const chosen = ease((k - 1.4) / .25) * (1 - ease((k - 2.4) / .4));
 
-    const scale = Math.min(1, box.r / 260 + .25);
-    for (let i = 0; i < N; i++) {
-      const d = dots[i], [sx, sy, alpha, size, hot] = shapes[shape](i, t, progress);
-      const tx = box.x + sx * box.r, ty = box.y + sy * box.r;
-      if (still || swap || d.x === undefined) { d.x = tx; d.y = ty; }
-      else { d.x += (tx - d.x) * .12; d.y += (ty - d.y) * .12; }
-      ctx.globalAlpha = alpha * box.a * Math.max(0, fade);
-      const s = size * scale;
-      if (size > 6) ctx.drawImage(glyphs[hot ? 1 : 0][d.ch], d.x - s / 2 - 1, d.y - s / 2 - 1, s + 3, s + 3);
-      else {
-        ctx.fillStyle = hot ? ACCENT : INK;
-        ctx.fillRect(d.x, d.y, s, s);
-      }
+    for (const [j, o] of targets.entries()) {
+      const on = j === i ? chosen : 0, y = o.y + Math.sin(t * .8 + j * 2) * 3;
+      disc(o.x, y, o.r, on ? accent(on * .18) : ink(.03));
+      dotted(circle(o.x, y, o.r), on > .5 ? accent(.9) : ink(.45), 2.4, 6, -t * 4);
+      disc(o.x, y, 4 + on * 3, on > .5 ? accent(1) : ink(.55));
     }
+    const gaze = new Path2D(); gaze.moveTo(354, 194); gaze.lineTo(gx, gy);
+    dotted(gaze, accent(.55), 2, 9, -t * 26);
+    // Cursor closes in while the eyes rest on a target.
+    const dwell = ease((k - .7) / .5);
+    ctx.lineWidth = 1.5; ctx.strokeStyle = accent(.9);
+    ctx.beginPath(); ctx.arc(gx, gy, to.r + 16 - dwell * 9, 0, TAU); ctx.stroke();
+    // Ripples from the pinch and from the selected target.
+    const ripple = (k - 1.4) / .9;
+    if (ripple > 0 && ripple < 1) {
+      dotted(circle(gx, gy, to.r + ripple * 34), accent(1 - ripple), 2.4, 7);
+      dotted(circle(462, 377, 8 + ripple * 24), accent(1 - ripple), 2.2, 6);
+    }
+    hand(pinch);
+    text('Gaze + pinch selection', 420, 526, ink(.6 * alpha), 14, 'center');
     ctx.globalAlpha = 1;
   };
 
-  const resize = () => {
-    const ratio = Math.min(devicePixelRatio || 1, 2);
-    W = innerWidth; H = innerHeight; narrow = W < 1000;
-    canvas.width = W * ratio; canvas.height = H * ratio;
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    N = 1400;
-    const sr = rng(7);
-    stars = Array.from({ length: Math.round(W * H / 14000) }, () => ({ x: sr(), y: sr(), z: .2 + sr() * .8 }));
-    // The figure needs one dot per sample point, plus its markers.
-    N = Math.max(N, figure.length + 210);
-    dots = Array.from({ length: N }, () => ({ u: r(), v: r(), ch: r() < .5 ? 0 : 1 }));
-    numberDots = sampleNumber(document.querySelector('[data-number]')?.dataset.number || '');
-    shape = current().dataset.shape;
+  // Signals: where each is measured on the body, its row, and its waveform.
+  const pulse = x => { const p = ((x % 1) + 1) % 1; return Math.exp(-(((p - .5) * 22) ** 2)) - .25 * Math.exp(-(((p - .58) * 30) ** 2)); };
+  const signals = [
+    { name: 'Eye tracking', from: [332, 186], y: 96, hot: true, wave: x => (Math.floor(Math.sin(x * 7) * 2.2 + Math.sin(x * 2.3) * 2) / 4) * 16 },
+    { name: 'Head motion', from: [214, 104], y: 188, wave: x => (Math.sin(x * 5) + Math.sin(x * 8.3) * .5) * 11 },
+    { name: 'Heart rate', from: [268, 402], y: 300, hot: true, wave: x => -pulse(x * 1.3) * 30 },
+    { name: 'Skin conductance', from: [298, 470], y: 400, wave: x => (Math.sin(x * 2.1) + Math.sin(x * 3.7) * .4) * 12 }
+  ];
+
+  const sensing = (t, alpha) => {
+    ctx.globalAlpha = alpha;
+    for (let j = 0; j < 3; j++) {
+      const k = (t * .35 + j / 3) % 1, arc = new Path2D();
+      arc.arc(214, 190, 118 + k * 52, Math.PI * .75, Math.PI * 1.6);
+      dotted(arc, ink(.35 * (1 - k)), 2, 8);
+    }
+    signals.forEach((g, j) => {
+      const [x, y] = g.from, color = g.hot ? accent : ink;
+      const lead = new Path2D(); lead.moveTo(x, y); lead.bezierCurveTo(x + 50, y, 350, g.y, 388, g.y);
+      dotted(lead, color(.3), 1.8, 7, -t * 18);
+      disc(x, y, 4.5, color(1));
+      dotted(circle(x, y, 9 + ((t * .7 + j * .25) % 1) * 9), color(1 - ((t * .7 + j * .25) % 1)), 1.8, 5);
+      const line = new Path2D();
+      for (let px = 0; px <= 192; px += 2) {
+        const v = g.y + g.wave((px / 192) + t * .22 + j);
+        px ? line.lineTo(392 + px, v) : line.moveTo(392 + px, v);
+      }
+      dotted(line, color(.85), 2.2, 4);
+      text(g.name, 392, g.y - 30, ink(.55 * alpha));
+    });
+    text('Multimodal sensing', 420, 526, ink(.6 * alpha), 14, 'center');
+    ctx.globalAlpha = 1;
   };
 
-  let width = innerWidth;
-  addEventListener('resize', () => {
-    if (innerWidth !== width) { width = innerWidth; resize(); }
-    else if (innerHeight !== H) { H = innerHeight; canvas.height = H * Math.min(devicePixelRatio || 1, 2); ctx.setTransform(canvas.width / W, 0, 0, canvas.width / W, 0, 0); }
-    if (still) frame(0);
-  });
+  // The two scenes take turns; the person stays.
+  const SELECT = STEP * 3, SENSE = 8, FADE = .7;
+  const drawFigure = t => {
+    ctx = f.ctx;
+    ctx.clearRect(0, 0, f.w, f.h);
+    ctx.save();
+    const k = Math.min(f.w / 600, f.h / 540);
+    ctx.translate((f.w - 600 * k) / 2, (f.h - 540 * k) / 2); ctx.scale(k, k);
+    person(Math.sin(t * 1.3));
+    const c = t % (SELECT + SENSE);
+    if (c < SELECT) selecting(c, ease(c / FADE) * ease((SELECT - c) / FADE));
+    else sensing(c - SELECT, ease((c - SELECT) / FADE) * ease((SELECT + SENSE - c) / FADE));
+    ctx.restore();
+  };
+
+  // Animate only while the figure is on screen.
+  let visible = true;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(figure);
+  const resize = () => { s = fit(sky); f = fit(figure); drawSky(); drawFigure(still ? 1.9 : performance.now() / 1000); };
+  addEventListener('resize', resize);
+  addEventListener('scroll', drawSky, { passive: true });
   resize();
-  if (still) { frame(0); addEventListener('scroll', () => frame(0), { passive: true }); }
-  else requestAnimationFrame(function loop(time) { frame(time); requestAnimationFrame(loop); });
+  if (!still) requestAnimationFrame(function loop(time) { if (visible) drawFigure(time / 1000); requestAnimationFrame(loop); });
 
   // Fade sections in on scroll.
   document.documentElement.classList.add('js');
@@ -256,12 +188,13 @@
     });
   }));
 
-  // YouTube is only contacted after a click.
+  // YouTube is only contacted after a click; the row then opens up for the player.
   document.querySelectorAll('.yt').forEach(b => b.addEventListener('click', () => {
-    const f = document.createElement('iframe');
-    f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.id)}?autoplay=1`;
-    f.allow = 'autoplay; fullscreen; picture-in-picture';
-    f.title = b.getAttribute('aria-label');
-    b.replaceWith(f);
+    const frame = document.createElement('iframe');
+    frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.id)}?autoplay=1`;
+    frame.allow = 'autoplay; fullscreen; picture-in-picture';
+    frame.title = b.getAttribute('aria-label');
+    b.closest('.pub').classList.add('playing');
+    b.replaceWith(frame);
   }));
 })();
