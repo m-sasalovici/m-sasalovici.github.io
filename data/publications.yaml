@@ -27,6 +27,7 @@
   doi: 10.1145/3706598.3713185
   arxiv: "2502.08442"
   image: media/blending-worlds.jpg
+  video: media/blending-worlds.mp4
 - title: "Augmented Journeys: Interactive Points of Interest for In-Car Augmented Reality"
   authors: [Robin Connor Schramm, Ginevra Fedrizzi, Markus Sasalovici, Jann Philipp Freiwald, Ulrich Schwanecke]
   venue: CHI '25
@@ -35,6 +36,8 @@
   doi: 10.1145/3706598.3714323
   arxiv: "2502.08437"
   image: media/augmented-journeys.jpg
+  video: media/augmented-journeys.mp4
+  award: Honorable Mention
 - title: "Move, Connect, Interact: Introducing a Design Space for Cross-Traffic Interaction"
   authors: [Annika Stampf, Markus Sasalovici, Luca-Maxim Meinhardt, Mark Colley, Marcel Giss, Enrico Rukzio]
   venue: IMWUT 8(3)

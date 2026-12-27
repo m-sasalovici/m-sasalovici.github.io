@@ -34,7 +34,9 @@
 <header class="nav">
   <a class="brand" href="#top">{{ site.Title }}</a>
   <nav>
+    <a href="#research">Research</a>
     <a href="#publications">Publications</a>
+    <a href="#experience">Experience</a>
     <a href="#timeline">Timeline</a>
     <a href="#projects">Projects</a>
     {{- if or $reviews $draft }}<a href="#reviews">Reviews</a>{{ end }}
@@ -57,6 +59,21 @@
     <canvas id="figure" role="img" aria-label="Animation of a person in an AR headset selecting targets with gaze and pinch, then being measured by multimodal sensors"></canvas>
   </section>
 
+  <section id="research">
+    <h2>Research</h2>
+    <div class="grid">
+      {{- range site.Data.research }}
+      <article class="card reveal">
+        <h3>{{ .title }}</h3>
+        <p>{{ .summary }}</p>
+        <p class="refs">
+          {{- range $doi := .papers }}{{ range $pubs }}{{ if eq .doi $doi }} <a href="https://doi.org/{{ .doi }}" title="{{ .title }}">{{ .venue }}</a>{{ end }}{{ end }}{{ end }}
+        </p>
+      </article>
+      {{- end }}
+    </div>
+  </section>
+
   <section id="publications">
     <h2>Publications</h2>
     {{- range $i, $p := $pubs }}
@@ -66,14 +83,14 @@
         {{- if $p.youtube }}
         <button class="yt" data-id="{{ $p.youtube }}" aria-label="Play video: {{ $p.title }}" {{ with $p.image }}style="background-image:url('{{ . | relURL }}')"{{ end }}><span>▶</span></button>
         {{- else if $p.video }}
-        <video controls playsinline preload="metadata" src="{{ $p.video | relURL }}" {{ with $p.image }}poster="{{ . | relURL }}"{{ end }}></video>
+        <video controls playsinline preload="none" src="{{ $p.video | relURL }}" {{ with $p.image }}poster="{{ . | relURL }}"{{ end }}></video>
         {{- else }}
         <a href="{{ $p.image | relURL }}"><img src="{{ $p.image | relURL }}" alt="Figure from {{ $p.title }}" loading="lazy"></a>
         {{- end }}
       </div>
       {{- end }}
       <div>
-        <p class="venue">{{ $p.venue }}</p>
+        <p class="venue">{{ $p.venue }}{{ with $p.award }} <span class="award">★ {{ . }}</span>{{ end }}</p>
         <h3><a href="https://doi.org/{{ $p.doi }}">{{ $p.title }}</a></h3>
         <p class="authors">{{ range $j, $a := $p.authors }}{{ if $j }}, {{ end }}{{ if eq $a site.Params.author }}<strong>{{ $a }}</strong>{{ else }}{{ $a }}{{ end }}{{ end }}</p>
         <p>{{ $p.summary }}</p>
@@ -86,11 +103,34 @@
     {{- end }}
   </section>
 
+  <section id="experience">
+    {{- with site.Data.experience }}
+    <div class="cv">
+      {{- range $group := slice (dict "name" "Experience" "items" .positions) (dict "name" "Education" "items" .education) }}
+      <div>
+        <h2>{{ $group.name }}</h2>
+        <ul>
+          {{- range $group.items }}
+          <li class="reveal"><time>{{ .period }}</time><strong>{{ .role }}</strong><small>{{ .place }}</small></li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    </div>
+    {{- end }}
+    <h2 class="sub">Awards</h2>
+    <ul class="awards">
+      {{- range site.Data.awards }}
+      <li class="reveal"><time>{{ .year }}</time><span><strong>{{ .title }}</strong><small>{{ .event }}</small></span></li>
+      {{- end }}
+    </ul>
+  </section>
+
   <section id="timeline">
     <h2>Timeline</h2>
     <div class="filters" role="group" aria-label="Filter timeline">
       <button data-f="all" aria-pressed="true">All</button>
-      {{- range $t := slice "publication" "talk" "visit" "milestone" }}
+      {{- range $t := slice "publication" "talk" "visit" }}
       {{- if in $types $t }}<button data-f="{{ $t }}" aria-pressed="false">{{ title $t }}s</button>{{ end }}
       {{- end }}
     </div>

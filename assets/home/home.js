@@ -41,6 +41,7 @@
   const disc = (x, y, r, color) => { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); };
   const circle = (x, y, r) => { const p = new Path2D(); p.arc(x, y, r, 0, TAU); return p; };
   const text = (t, x, y, color, size = 13, align = 'left') => {
+    if (f.w < 300) return; // unreadable at phone size
     ctx.fillStyle = color; ctx.font = `500 ${size}px Inter,-apple-system,"Segoe UI",sans-serif`;
     ctx.textAlign = align; ctx.fillText(t, x, y);
   };
@@ -117,10 +118,11 @@
   // Signals: where each is measured on the body, its row, and its waveform.
   const pulse = x => { const p = ((x % 1) + 1) % 1; return Math.exp(-(((p - .5) * 22) ** 2)) - .25 * Math.exp(-(((p - .58) * 30) ** 2)); };
   const signals = [
-    { name: 'Eye tracking', from: [332, 186], y: 96, hot: true, wave: x => (Math.floor(Math.sin(x * 7) * 2.2 + Math.sin(x * 2.3) * 2) / 4) * 16 },
-    { name: 'Head motion', from: [214, 104], y: 188, wave: x => (Math.sin(x * 5) + Math.sin(x * 8.3) * .5) * 11 },
-    { name: 'Heart rate', from: [268, 402], y: 300, hot: true, wave: x => -pulse(x * 1.3) * 30 },
-    { name: 'Skin conductance', from: [298, 470], y: 400, wave: x => (Math.sin(x * 2.1) + Math.sin(x * 3.7) * .4) * 12 }
+    { name: 'EEG', from: [186, 88], y: 52, wave: x => Math.sin(x * 31) * 5 + Math.sin(x * 67) * 3 + Math.sin(x * 13) * 4 },
+    { name: 'Eye tracking', from: [332, 186], y: 138, hot: true, wave: x => (Math.floor(Math.sin(x * 7) * 2.2 + Math.sin(x * 2.3) * 2) / 4) * 16 },
+    { name: 'Head motion', from: [214, 104], y: 224, wave: x => (Math.sin(x * 5) + Math.sin(x * 8.3) * .5) * 11 },
+    { name: 'Heart rate', from: [268, 402], y: 324, hot: true, wave: x => -pulse(x * 1.3) * 30 },
+    { name: 'Skin conductance', from: [298, 470], y: 424, wave: x => (Math.sin(x * 2.1) + Math.sin(x * 3.7) * .4) * 12 }
   ];
 
   const sensing = (t, alpha) => {
@@ -187,6 +189,9 @@
       li.hidden = b.dataset.f !== 'all' && li.dataset.type !== b.dataset.f;
     });
   }));
+
+  // A playing video opens its row up, so the player is large enough to watch.
+  document.querySelectorAll('.pub video').forEach(v => v.addEventListener('play', () => v.closest('.pub').classList.add('playing')));
 
   // YouTube is only contacted after a click; the row then opens up for the player.
   document.querySelectorAll('.yt').forEach(b => b.addEventListener('click', () => {

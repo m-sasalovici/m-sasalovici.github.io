@@ -1,0 +1,13 @@
+# Research themes. `papers` are DOIs from publications.yaml.
+- title: Interaction in moving vehicles
+  summary: How vehicle motion affects spatial input, and which selection techniques hold up on real roads.
+  papers: [10.1145/3706598.3714077, 10.1145/3580585.3607152]
+- title: World-fixed AR for passengers
+  summary: How places outside the car should be shown, explored and mediated through head-worn displays.
+  papers: [10.1145/3706598.3713185, 10.1145/3706598.3714323, 10.1145/3772318.3791195]
+- title: Comfort and work on the move
+  summary: Whether head-worn AR helps passengers work without increasing motion sickness.
+  papers: [10.1145/3581961.3609869]
+- title: Communication in mixed traffic
+  summary: How vehicles, passengers and other road users interact with each other.
+  papers: [10.1145/3678580, 10.1145/3613905.3651086]

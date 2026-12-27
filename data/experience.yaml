@@ -1,0 +1,10 @@
+positions:
+  - { period: "Dec 2022 – present", role: "PhD candidate (industry doctorate)", place: "Mercedes-Benz Tech Motion, Stuttgart" }
+  - { period: "Mar – Nov 2022", role: "Master's thesis", place: "Mercedes-Benz Tech Motion, Stuttgart" }
+  - { period: "Oct 2020 – Feb 2022", role: "Research assistant", place: "Fraunhofer IPA, Stuttgart" }
+  - { period: "Mar – Aug 2020", role: "Bachelor's thesis", place: "Fraunhofer IPA, Stuttgart" }
+  - { period: "Mar – Sep 2018", role: "UX designer", place: "Continental, Regensburg" }
+education:
+  - { period: "Dec 2022 – present", role: "PhD, Human-Computer Interaction", place: "Ulm University" }
+  - { period: "Oct 2020 – Nov 2022", role: "M.A. Design of Interactive Media", place: "Furtwangen University" }
+  - { period: "Mar 2017 – Aug 2020", role: "B.A. Media Conception", place: "Furtwangen University" }

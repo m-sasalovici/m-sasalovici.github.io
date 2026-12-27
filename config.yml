@@ -85,6 +85,10 @@ params:
        #   url: officehours/
         - name: Google Scholar
           url: https://scholar.google.de/citations?user=WjhBSWIAAAAJ&hl=de
+        - name: ORCID
+          url: https://orcid.org/0000-0001-9883-2398
+        - name: LinkedIn
+          url: https://www.linkedin.com/in/markus-sasalovici-b979981a6/
         - name: GitHub
           url: https://github.com/m-sasalovici
         #- name: Substack
