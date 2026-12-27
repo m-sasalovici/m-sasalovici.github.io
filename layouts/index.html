@@ -182,6 +182,8 @@
         <p>{{ .summary }}</p>
         {{- if .youtube }}
         <div class="media"><button class="yt" data-id="{{ .youtube }}" aria-label="Play video: {{ .title }}" {{ with .image }}style="background-image:url('{{ . | relURL }}')"{{ end }}><span>▶</span></button></div>
+        {{- else if .image }}
+        <div class="media"><img src="{{ .image | relURL }}" alt="Overview figure for {{ .title }}" loading="lazy"></div>
         {{- end }}
         {{- with .press }}
         <a class="button" href="{{ .url }}">{{ .label }}</a>

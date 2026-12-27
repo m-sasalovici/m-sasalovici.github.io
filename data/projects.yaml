@@ -8,6 +8,7 @@
   kind: Open-source research tool
   summary: Real-time automotive mediated reality in real vehicles. Developed with colleagues at Ulm University.
   url: https://doi.org/10.1145/3772318.3791195
+  image: media/mirage.jpg
 - title: XR Interactions in moving vehicles
   kind: Open dataset
   summary: A multimodal dataset of extended reality interaction methods in stationary and moving vehicles (2026).
