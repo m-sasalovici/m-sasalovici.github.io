@@ -129,6 +129,9 @@
     </div>
     {{- end }}
     <h2 class="sub">Teaching and supervision</h2>
+    {{- /* The "+" stands for the project groups, whose size is not listed. */}}
+    {{- $supervised := 0 }}{{ range hugo.Data.teaching }}{{ $supervised = add $supervised (or .students 0) }}{{ end }}
+    <p class="total"><strong>{{ $supervised }}+</strong> students supervised</p>
     <div class="cv">
       <ul>
         {{- range hugo.Data.teaching }}
