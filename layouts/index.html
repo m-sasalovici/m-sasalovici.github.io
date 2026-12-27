@@ -128,7 +128,7 @@
     <h2 class="sub">Awards</h2>
     <ul class="awards">
       {{- range hugo.Data.awards }}
-      <li class="reveal"><time>{{ .year }}</time><span><strong>{{ .title }}</strong><small>{{ .event }}</small></span></li>
+      <li class="reveal"><time>{{ .year }}</time><span><strong>{{ .title }}</strong><small>{{ if .url }}<a href="{{ .url }}">{{ .event }}</a>{{ else }}{{ .event }}{{ end }}</small></span></li>
       {{- end }}
     </ul>
   </section>
