@@ -10,7 +10,9 @@
 #   date: "2025-09"
 #   title: "Research visit at ..."
 #   place: "Institution, City"
-- type: milestone
-  date: "2022-12"
-  title: Joined the HCI group as an external doctoral student
-  place: Ulm University
+- { type: milestone, date: "2022-12", title: "PhD candidate, in-car AR", place: "Ulm University · Mercedes-Benz Tech Motion" }
+- { type: milestone, date: "2022-03", title: "Master's thesis", place: "Mercedes-Benz Tech Motion" }
+- { type: milestone, date: "2020-10", title: "Started M.A. Design of Interactive Media; research assistant", place: "Furtwangen University · Fraunhofer IPA" }
+- { type: milestone, date: "2020-03", title: "Bachelor's thesis", place: "Fraunhofer IPA" }
+- { type: milestone, date: "2018-03", title: "UX designer", place: "Continental" }
+- { type: milestone, date: "2017-03", title: "Started B.A. Media Conception", place: "Furtwangen University" }

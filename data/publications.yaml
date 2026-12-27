@@ -29,6 +29,12 @@
   summary: Passengers explore places along the route with gaze and pinch. A field study (N=21) compares list, timeline and minimap views.
   doi: 10.1145/3706598.3714323
   arxiv: "2502.08437"
+- title: "Move, Connect, Interact: Introducing a Design Space for Cross-Traffic Interaction"
+  authors: [Annika Stampf, Markus Sasalovici, Luca-Maxim Meinhardt, Mark Colley, Marcel Giss, Enrico Rukzio]
+  venue: IMWUT 8(3)
+  date: "2024-08"
+  summary: A design space for interaction between traffic participants, with a review classifying 116 publications and three prototype applications.
+  doi: 10.1145/3678580
 - title: "Exploring Holistic HMI Design for Automated Vehicles: Insights from a Participatory Workshop to Bridge In-Vehicle and External Communication"
   authors: [Haoyu Dong, Tram Thi Minh Tran, Rutger Verstegen, Silvia Cazacu, Ruolin Gao, Marius Hoggenmüller, Debargha Dey, Mervyn Franssen, Markus Sasalovici, Pavlo Bazilinskyy, Marieke Martens]
   venue: CHI EA '24
@@ -47,5 +53,17 @@
   authors: [Markus Sasalovici, Stephan Leenders, Robin Connor Schramm, Jann Philipp Freiwald, Hannes Frederic Botzet, Daniel Keßelheim, Thomas Krach, Christian Winkler]
   venue: AutomotiveUI '23 Adjunct
   date: "2023-09"
-  summary: Asks whether head-worn AR, which keeps work content at head level, can reduce motion sickness for passengers.
+  summary: A mobile office in a moving car, video see-through AR versus laptop. Motion sickness was similar; ergonomics improved with AR.
   doi: 10.1145/3581961.3609869
+- title: "Kooperative Fabrikplanung mit Mixed Reality / Cooperative factory planning based on mixed reality"
+  authors: [Günther Riexinger, Christian Kaucher, Markus Sasalovici, Thomas Bauernhansl]
+  venue: wt Werkstattstechnik online
+  date: "2023-04"
+  summary: HoloLayouts, a HoloLens 2 application for teams to develop and validate 3D production layouts together.
+  doi: 10.37544/1436-4980-2023-04-35
+- title: "Algorithmisch automatisierte Artwork Generation im Netflix Empfehlungssystem"
+  authors: [Markus Sasalovici]
+  venue: Book chapter, KI in der digitalisierten Medienwirtschaft
+  date: "2022-11"
+  summary: A chapter (in German) on the algorithmically automated generation of artwork in Netflix's recommendation system.
+  doi: 10.1007/978-3-658-37404-4_3

@@ -2,6 +2,14 @@
   kind: Open-source research tool
   summary: Real-time automotive mediated reality in real vehicles. Developed with colleagues at Ulm University.
   url: https://doi.org/10.1145/3772318.3791195
+- title: XR interaction in moving vehicles
+  kind: Open dataset
+  summary: A multimodal dataset of extended reality interaction methods in stationary and moving vehicles (2026).
+  url: https://doi.org/10.5281/zenodo.22896516
 - title: In-car AR work environment
   kind: Master's thesis
   summary: An augmented reality workspace for passengers, studied with respect to motion sickness, with Mercedes-Benz Tech Motion.
+- title: HoloLayouts
+  kind: Mixed reality application
+  summary: Collaborative 3D factory layout planning on HoloLens 2.
+  url: https://doi.org/10.37544/1436-4980-2023-04-35
