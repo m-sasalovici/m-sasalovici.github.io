@@ -2,6 +2,7 @@
 - { venue: CHI, year: 2027, track: Papers, count: 5 }
 - { venue: AutomotiveUI, year: 2026, track: Papers, count: 2 }
 - { venue: CHI, year: 2026, track: Papers, count: 2, note: "Both received Special Recognition" }
+- { venue: IEEE THMS, year: 2026, track: Journal, count: 1 }
 - { venue: AutomotiveUI, year: 2024, track: Papers, count: 2 }
 - { venue: CHI, year: 2024, track: Late-Breaking Work, count: 1 }
 - { venue: CHI, year: 2024, track: Papers, count: 1 }
