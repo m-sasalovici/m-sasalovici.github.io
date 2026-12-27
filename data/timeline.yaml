@@ -12,7 +12,7 @@
 #   place: "Institution, City"
 - { type: talk, date: "2025-04", title: "Presented “Bumpy Ride? Understanding the Effects of External Forces on Spatial Interactions in Moving Vehicles”", url: "https://doi.org/10.1145/3706598.3714077", place: "CHI '25, Yokohama" }
 - { type: talk, date: "2025-04", title: "Presented “Bumpy Ride? Understanding the Effects of External Forces on Spatial Interactions in Moving Vehicles”", url: "https://doi.org/10.1145/3706598.3714077", place: "German Pre-CHI 2025, Siegen" }
-- { type: project, date: "2025-09", title: "AR Drive presented in VOX’s car magazine “auto mobil”", url: "https://www.youtube.com/watch?v=7iJ5cR7irQ4", place: "Mercedes-Benz project" }
+- { type: project, date: "2024-11", title: "AR Drive prototype demo", url: "https://www.youtube.com/watch?v=BqTGaYKLL1s", place: "Mercedes-Benz project" }
 - { type: talk, date: "2023-09", title: "Presented “In-Car Office: Can HMD-Based AR Alleviate Passenger Motion Sickness?”", url: "https://doi.org/10.1145/3581961.3609869", place: "AutomotiveUI '23, Ingolstadt" }
 - { type: visit, date: "2026-04", title: "Attended CHI 2026", place: "Barcelona" }
 - { type: visit, date: "2026-03", title: "German Pre-CHI 2026", url: "https://www.hcilab.org/event/german-pre-chi-2026/", place: "LMU Munich" }
