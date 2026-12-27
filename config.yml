@@ -12,21 +12,15 @@ taxonomies:
 
 menu:
     main:
-        - name: Books
-          url: books/
-          weight: 5 
-        - name: Papers
-          url: papers/
+        - name: Publications
+          url: "#publications"
+          weight: 1
+        - name: Timeline
+          url: "#timeline"
           weight: 2
-        - name: Courses
-          url: courses/
+        - name: Projects
+          url: "#projects"
           weight: 3
-        - name: Data
-          url: data/
-          weight: 4 
-        - name: Blog
-          url: https://en.wikipedia.org/wiki/Moritz-Maria_von_Igelfeld_(character)
-          weight: 6
 
 params:
     description: "PhD Candidate in Human-Computer-Interaction. Exploring In-Car Augmented Reality with a focus on user interactions and motion sickness."
@@ -76,8 +70,8 @@ params:
           #    url: https://en.wikipedia.org/wiki/Moritz-Maria_von_Igelfeld_(character)
 
     socialIcons:
-        - name: CV
-          url: cv.pdf
+       # - name: CV            # re-enable once static/cv.pdf is your own CV
+       #   url: cv.pdf
         - name: Email
           url: mailto:markus.sasalovici@uni-ulm.de
        # - name: Zoom

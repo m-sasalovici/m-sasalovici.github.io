@@ -1,0 +1,7 @@
+- title: MIRAGE
+  kind: Open-source research tool
+  summary: Real-time automotive mediated reality in real vehicles. Developed with colleagues at Ulm University.
+  url: https://doi.org/10.1145/3772318.3791195
+- title: In-car AR work environment
+  kind: Master's thesis
+  summary: An augmented reality workspace for passengers, studied with respect to motion sickness, with Mercedes-Benz Tech Motion.

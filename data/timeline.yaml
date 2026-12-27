@@ -1,0 +1,16 @@
+# Publications are added to the timeline automatically.
+# type: talk | visit | milestone      date: "YYYY-MM"      url is optional
+#
+# - type: talk
+#   date: "2025-04"
+#   title: "Talk title"
+#   place: "Venue, City"
+#   url: https://...
+# - type: visit
+#   date: "2025-09"
+#   title: "Research visit at ..."
+#   place: "Institution, City"
+- type: milestone
+  date: "2022-12"
+  title: Joined the HCI group as an external doctoral student
+  place: Ulm University

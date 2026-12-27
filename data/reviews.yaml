@@ -1,0 +1,5 @@
+# One line per venue and year. The totals and the dot chart are computed from these.
+# The section stays hidden on the published site while this list is empty.
+#
+# - { venue: "CHI", year: 2025, count: 4 }
+# - { venue: "AutomotiveUI", year: 2024, count: 3, note: "Special recognition" }

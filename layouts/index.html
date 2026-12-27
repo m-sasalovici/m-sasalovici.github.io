@@ -1,0 +1,151 @@
+{{- $pubs := site.Data.publications }}
+{{- $events := slice }}
+{{- range $pubs }}{{ $events = $events | append (dict "type" "publication" "date" .date "title" .title "place" .venue "url" (printf "https://doi.org/%s" .doi)) }}{{ end }}
+{{- range site.Data.timeline }}{{ $events = $events | append . }}{{ end }}
+{{- $events = sort $events "date" "desc" }}
+{{- $types := slice }}
+{{- range $events }}{{ $types = $types | append .type }}{{ end }}
+{{- $types = uniq $types }}
+{{- $reviews := site.Data.reviews }}
+{{- $draft := not hugo.IsProduction }}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.Title }}</title>
+  <meta name="description" content="{{ site.Params.description }}">
+  <meta name="author" content="{{ site.Params.author }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" href="{{ "favicon.ico" | absURL }}">
+  <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | absURL }}">
+  <meta property="og:title" content="{{ site.Title }}">
+  <meta property="og:description" content="{{ site.Params.description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ "picture.jpeg" | absURL }}">
+  {{- $css := resources.Get "home/home.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  {{- $js := resources.Get "home/home.js" | fingerprint }}
+  <script defer src="{{ $js.RelPermalink }}"></script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="brand" href="#top">{{ site.Title }}</a>
+  <nav>
+    <a href="#publications">Publications</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#projects">Projects</a>
+    {{- if or $reviews $draft }}<a href="#reviews">Reviews</a>{{ end }}
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="intro">
+      <img class="portrait" src="{{ "picture.jpeg" | relURL }}" alt="Portrait of {{ site.Title }}" width="112" height="112">
+      <h1>{{ site.Title }}</h1>
+      <p class="lead">{{ site.Params.description }}</p>
+      <p class="affil">Ulm University · Mercedes-Benz Tech Innovation</p>
+      <p class="links">
+        {{- range site.Params.socialIcons }}
+        <a href="{{ .url | relURL }}" rel="me noopener">{{ .name }}</a>
+        {{- end }}
+      </p>
+    </div>
+    <canvas id="globe" role="img" aria-label="A slowly turning globe made of dots, zeros and ones"></canvas>
+  </section>
+
+  <section id="publications">
+    <h2>Publications</h2>
+    {{- range $i, $p := $pubs }}
+    <article class="pub reveal">
+      <div class="media">
+        {{- if $p.youtube }}
+        <button class="yt" data-id="{{ $p.youtube }}" aria-label="Play video: {{ $p.title }}" {{ with $p.image }}style="background-image:url('{{ . | relURL }}')"{{ end }}>▶</button>
+        {{- else if $p.video }}
+        <video controls playsinline preload="metadata" src="{{ $p.video | relURL }}" {{ with $p.image }}poster="{{ . | relURL }}"{{ end }}></video>
+        {{- else if $p.image }}
+        <img src="{{ $p.image | relURL }}" alt="" loading="lazy">
+        {{- else }}
+        <canvas class="art" data-seed="{{ add $i 1 }}" aria-hidden="true"></canvas>
+        {{- end }}
+      </div>
+      <div>
+        <p class="venue">{{ $p.venue }}</p>
+        <h3><a href="https://doi.org/{{ $p.doi }}">{{ $p.title }}</a></h3>
+        <p class="authors">{{ range $j, $a := $p.authors }}{{ if $j }}, {{ end }}{{ if eq $a site.Params.author }}<strong>{{ $a }}</strong>{{ else }}{{ $a }}{{ end }}{{ end }}</p>
+        <p>{{ $p.summary }}</p>
+        <p class="links">
+          <a href="https://doi.org/{{ $p.doi }}">Paper</a>
+          {{- with $p.arxiv }} <a href="https://arxiv.org/abs/{{ . }}">arXiv</a>{{ end }}
+        </p>
+      </div>
+    </article>
+    {{- end }}
+  </section>
+
+  <section id="timeline">
+    <h2>Timeline</h2>
+    <div class="filters" role="group" aria-label="Filter timeline">
+      <button data-f="all" aria-pressed="true">All</button>
+      {{- range $t := slice "publication" "talk" "visit" "milestone" }}
+      {{- if in $types $t }}<button data-f="{{ $t }}" aria-pressed="false">{{ title $t }}s</button>{{ end }}
+      {{- end }}
+    </div>
+    <ol class="timeline">
+      {{- range $events }}
+      <li class="reveal" data-type="{{ .type }}">
+        <time datetime="{{ .date }}">{{ time.Format "Jan 2006" (printf "%s-01" .date) }}</time>
+        <div>
+          <span class="tag">{{ .type }}</span>
+          {{ if .url }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}<span>{{ .title }}</span>{{ end }}
+          {{- with .place }}<small>{{ . }}</small>{{ end }}
+        </div>
+      </li>
+      {{- end }}
+    </ol>
+    {{- if and $draft (not (or (in $types "talk") (in $types "visit"))) }}
+    <p class="todo">Preview only: add talks and visits in <code>data/timeline.yaml</code>.</p>
+    {{- end }}
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="grid">
+      {{- range site.Data.projects }}
+      <article class="card reveal">
+        <p class="venue">{{ .kind }}</p>
+        <h3>{{ if .url }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
+        <p>{{ .summary }}</p>
+      </article>
+      {{- end }}
+    </div>
+  </section>
+
+  {{- if or $reviews $draft }}
+  <section id="reviews">
+    <h2>Community service: peer reviews</h2>
+    {{- if $reviews }}
+    {{- $total := 0 }}{{ range $reviews }}{{ $total = add $total .count }}{{ end }}
+    <p class="total"><strong data-count="{{ $total }}">{{ $total }}</strong> papers reviewed. One dot per review.</p>
+    <ul class="reviews">
+      {{- range sort $reviews "year" "desc" }}
+      <li class="reveal">
+        <span class="who">{{ .venue }} {{ .year }}{{ with .note }}<small>{{ . }}</small>{{ end }}</span>
+        <span class="dots" aria-hidden="true">{{ range seq .count }}<i></i>{{ end }}</span>
+        <span class="n">{{ .count }}</span>
+      </li>
+      {{- end }}
+    </ul>
+    {{- else }}
+    <p class="todo">Preview only: add your reviews in <code>data/reviews.yaml</code>. This section is hidden on the live site until then.</p>
+    {{- end }}
+  </section>
+  {{- end }}
+</main>
+
+<footer>© {{ now.Year }} {{ site.Title }}</footer>
+</body>
+</html>
