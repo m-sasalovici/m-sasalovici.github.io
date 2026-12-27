@@ -180,6 +180,12 @@
         <p class="venue">{{ .kind }}</p>
         <h3>{{ if .url }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
         <p>{{ .summary }}</p>
+        {{- if .youtube }}
+        <div class="media"><button class="yt" data-id="{{ .youtube }}" aria-label="Play video: {{ .title }}" {{ with .image }}style="background-image:url('{{ . | relURL }}')"{{ end }}><span>▶</span></button></div>
+        {{- end }}
+        {{- with .press }}
+        <a class="button" href="{{ .url }}">{{ .label }}</a>
+        {{- end }}
       </article>
       {{- end }}
     </div>

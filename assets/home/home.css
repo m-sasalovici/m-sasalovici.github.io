@@ -45,6 +45,8 @@ h3 a { text-decoration:none; }
 .venue .award { margin-left:8px; }
 .refs { display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:10px; font-size:13px; font-weight:600; }
 .card p { font-size:14.5px; }
+.card .media { margin-top:14px; }
+.card .button { display:inline-flex; align-items:center; margin-top:12px; font-size:13px; padding:6px 14px; border:1px solid var(--line); border-radius:20px; text-decoration:none; }
 #research .grid, #projects .grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr)); }
 .cv { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:32px 48px; }
 .cv ul, .awards { list-style:none; }
@@ -110,7 +112,7 @@ footer { padding-top:80px; padding-bottom:40px; font-size:13px; color:var(--mute
 @media (pointer:coarse) {
   .links a, .refs a { display:inline-block; min-width:44px; padding:12px 0; }
   .links, .pub .links { row-gap:0; }
-  .filters button, .min { min-height:44px; }
+  .filters button, .min, .card .button { min-height:44px; }
 }
 @media (prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto; }

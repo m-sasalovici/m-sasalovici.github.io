@@ -226,7 +226,7 @@
     frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.id)}?autoplay=1`;
     frame.allow = 'autoplay; fullscreen; picture-in-picture';
     frame.title = b.getAttribute('aria-label');
-    b.closest('.pub').classList.add('playing');
+    b.closest('.pub')?.classList.add('playing');
     b.replaceWith(frame);
   }));
 })();

@@ -1,6 +1,9 @@
 - title: AR Drive
   kind: Industry project
   summary: Bringing AR glasses into the car. Developed with colleagues at Mercedes-Benz.
+  youtube: BqTGaYKLL1s
+  image: media/ar-drive.jpg
+  press: { label: "Presented in VOX’s car magazine “auto mobil”", url: "https://www.youtube.com/watch?v=7iJ5cR7irQ4" }
 - title: MIRAGE
   kind: Open-source research tool
   summary: Real-time automotive mediated reality in real vehicles. Developed with colleagues at Ulm University.
