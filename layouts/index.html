@@ -151,7 +151,7 @@
     <h2>Timeline</h2>
     <div class="filters" role="group" aria-label="Filter timeline">
       <button data-f="all" aria-pressed="true">All</button>
-      {{- range $t := slice "publication" "talk" "visit" }}
+      {{- range $t := slice "publication" "talk" "visit" "project" }}
       {{- if in $types $t }}<button data-f="{{ $t }}" aria-pressed="false">{{ title $t }}s</button>{{ end }}
       {{- end }}
     </div>
