@@ -190,6 +190,17 @@
     });
   }));
 
+  // Phone menu, and a mark on the link of the section being read.
+  const menu = document.querySelector('.menu'), links = [...document.querySelectorAll('.nav nav a')];
+  const setMenu = open => menu.setAttribute('aria-expanded', open);
+  menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('click', e => { if (e.target.closest('.nav a') || !e.target.closest('.nav')) setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { setMenu(false); menu.focus(); } });
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.setAttribute('aria-current', a.hash === '#' + e.target.id ? 'location' : 'false'));
+  }), { rootMargin: '-30% 0px -69% 0px' });
+  document.querySelectorAll('main > section').forEach(s => spy.observe(s));
+
   // A playing video opens its row up, so the player is large enough to watch.
   document.querySelectorAll('.pub video').forEach(v => v.addEventListener('play', () => v.closest('.pub').classList.add('playing')));
 

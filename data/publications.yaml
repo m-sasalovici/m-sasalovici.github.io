@@ -67,6 +67,7 @@
   date: "2023-09"
   summary: A mobile office in a moving car, video see-through AR versus laptop. Motion sickness was similar; ergonomics improved with AR.
   doi: 10.1145/3581961.3609869
+  image: media/in-car-office.jpg
 - title: "Kooperative Fabrikplanung mit Mixed Reality / Cooperative factory planning based on mixed reality"
   authors: [Günther Riexinger, Christian Kaucher, Markus Sasalovici, Thomas Bauernhansl]
   venue: wt Werkstattstechnik online
