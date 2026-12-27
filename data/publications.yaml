@@ -8,6 +8,7 @@
   summary: An open-source tool that brings real-time mediated reality into real vehicles, with 15 effects built on object detection, segmentation, depth estimation and inpainting.
   doi: 10.1145/3772318.3791195
   arxiv: "2601.19385"
+  youtube: MMBduUx9ZG4
   image: media/mirage.jpg
 - title: "Bumpy Ride? Understanding the Effects of External Forces on Spatial Interactions in Moving Vehicles"
   authors: [Markus Sasalovici, Albin Zeqiri, Robin Connor Schramm, Oscar Javier Ariza Nunez, Pascal Jansen, Jann Philipp Freiwald, Mark Colley, Christian Winkler, Enrico Rukzio]
@@ -16,6 +17,7 @@
   summary: A field study (N=24) showing how vehicle motion affects accuracy, speed, errors and workload across four headset interaction techniques.
   doi: 10.1145/3706598.3714077
   arxiv: "2502.16656"
+  youtube: L1qxRNaGSbk
   image: media/bumpy-ride.jpg
 - title: "Blending the Worlds: World-Fixed Visual Appearances in Automotive Augmented Reality"
   authors: [Robin Connor Schramm, Markus Sasalovici, Jann Philipp Freiwald, Michael Otto, Melissa Reinelt, Ulrich Schwanecke]
@@ -46,6 +48,7 @@
   summary: Insights from a participatory workshop on designing in-vehicle and external communication of automated vehicles together.
   doi: 10.1145/3613905.3651086
   arxiv: "2403.19153"
+  youtube: 2HI6_Dt7p-k
   image: media/holistic-hmi.jpg
 - title: "Assessing Augmented Reality Selection Techniques for Passengers in Moving Vehicles: A Real-World User Study"
   authors: [Robin Connor Schramm, Markus Sasalovici, Axel Hildebrand, Ulrich Schwanecke]
