@@ -71,14 +71,14 @@
   image: media/in-car-office.jpg
 - title: "Kooperative Fabrikplanung mit Mixed Reality / Cooperative factory planning based on mixed reality"
   authors: [Günther Riexinger, Christian Kaucher, Markus Sasalovici, Thomas Bauernhansl]
-  venue: wt Werkstattstechnik online
+  venue: wt Werkstattstechnik online, 2023
   date: "2023-04"
   summary: HoloLayouts, a HoloLens 2 application for teams to develop and validate 3D production layouts together.
   doi: 10.37544/1436-4980-2023-04-35
   image: media/factory-planning.jpg
 - title: "Algorithmisch automatisierte Artwork Generation im Netflix Empfehlungssystem"
   authors: [Markus Sasalovici]
-  venue: Book chapter, KI in der digitalisierten Medienwirtschaft
+  venue: Book chapter, KI in der digitalisierten Medienwirtschaft, 2022
   date: "2022-11"
   summary: A chapter (in German) on the algorithmically automated generation of artwork in Netflix's recommendation system.
   doi: 10.1007/978-3-658-37404-4_3

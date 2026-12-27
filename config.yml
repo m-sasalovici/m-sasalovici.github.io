@@ -1,123 +1,22 @@
-baseURL: "https://m-sasalovici.github.io/" 
+baseURL: "https://m-sasalovici.github.io/"
 title: Markus Sasalovici
-theme: PaperMod
-
-enableInlineShortcodes: true
 enableRobotsTXT: true
-pagination:
-  pagerSize: 20
-
-taxonomies:
-    tag: tags
-
-menu:
-    main:
-        - name: Publications
-          url: "#publications"
-          weight: 1
-        - name: Timeline
-          url: "#timeline"
-          weight: 2
-        - name: Projects
-          url: "#projects"
-          weight: 3
-        - name: Reviews
-          url: "#reviews"
-          weight: 4
+disableKinds: [taxonomy, term, section, rss]
 
 params:
-    description: "PhD Candidate in Human-Computer-Interaction. Exploring In-Car Augmented Reality with a focus on user interactions and motion sickness."
-    author: Markus Sasalovici
-    # googleAnalyticsID: "G-XXXXX"
-    DateFormat: "January 2006"
-    defaultTheme: light
-    hideFooter: false
-    disableThemeToggle: true
-    ShowShareButtons: false
-    ShowReadingTime: false
-    disableSpecial1stPost: true
-    disableAnchoredHeadings: true
-    ShowPostNavLinks: false
-    ShowBreadCrumbs: false
-    ShowCodeCopyButtons: true
-    ShowAllPagesInArchive: false
-    MainSections: ["books","courses","papers","data"]
-    ShowToc: false
-    disableScrollToTop: true
-    TocOpen: true
-    ShowWordCount: false
-    UseHugoToc: true
-    comments: false
-    math: true
-    profileMode:
-          enabled: true
-          title: Markus Sasalovici
-          subtitle: "PhD Candidate in Human-Computer-Interaction. Exploring In-Car Augmented Reality with a focus on user interactions and motion sickness."
-          imageUrl: "picture.jpeg"
-          imageWidth: 160
-          imageHeight: 160
-          #buttons:
-          #  - name: Papers
-          #    url: papers/
-          #  - name: Data
-          #    url: data/
-          #  - name: Books
-          #    url: books/
-          #  - name: Courses
-          #    url: courses/
-          #  - name: Tags
-          #    url: tags/
-          #  - name: Archive
-          #    url: archive/
-          #  - name: Blog
-          #    url: https://en.wikipedia.org/wiki/Moritz-Maria_von_Igelfeld_(character)
-
-    socialIcons:
-       # - name: CV            # re-enable once static/cv.pdf is your own CV
-       #   url: cv.pdf
-        - name: Email
-          url: mailto:markus.sasalovici@uni-ulm.de
-       # - name: Zoom
-       #   url: https://www.zoom.us/my/igelfeld
-       # - name: Location
-       #   url: location/
-       # - name: Office Hours
-       #   url: officehours/
-        - name: Google Scholar
-          url: https://scholar.google.de/citations?user=WjhBSWIAAAAJ&hl=de
-        - name: ORCID
-          url: https://orcid.org/0000-0001-9883-2398
-        - name: LinkedIn
-          url: https://www.linkedin.com/in/markus-sasalovici-b979981a6/
-        - name: GitHub
-          url: https://github.com/m-sasalovici
-        #- name: Substack
-        #  url: https://pmichaillat.substack.com
-        #- name: YouTube
-        #  url: https://www.youtube.com/@pmichaillat
-        #- name: Twitter
-        #  url: https://x.com/pmichaillat
-        - name: Bluesky
-          url: https://bsky.app/profile/msasalovici.bsky.social
-
-    assets:
-        disableScrollBarStyle: true
-    cover:
-        hiddenInList: false
-        hiddenInSingle: true
-    label:
-      text: "Markus Sasalovici"
-      icon: favicon.ico
-      iconHeight: 18
-
-markup:
-    goldmark:
-        renderer:
-            unsafe: true
-    highlight:
-        guessSyntax: true
-        style: autumn 
-    tableOfContents:
-        endLevel: 2
-        ordered: false
-        startLevel: 2
+  description: "PhD Candidate in Human-Computer-Interaction. Exploring In-Car Augmented Reality with a focus on user interactions and motion sickness."
+  author: Markus Sasalovici
+  # Profile links shown under your name.
+  socialIcons:
+    - name: Email
+      url: mailto:markus.sasalovici@uni-ulm.de
+    - name: Google Scholar
+      url: https://scholar.google.de/citations?user=WjhBSWIAAAAJ&hl=de
+    - name: ORCID
+      url: https://orcid.org/0000-0001-9883-2398
+    - name: LinkedIn
+      url: https://www.linkedin.com/in/markus-sasalovici-b979981a6/
+    - name: GitHub
+      url: https://github.com/m-sasalovici
+    - name: Bluesky
+      url: https://bsky.app/profile/msasalovici.bsky.social

@@ -1,18 +1,19 @@
-{{- $pubs := site.Data.publications }}
+{{- $pubs := hugo.Data.publications }}
 {{- $events := slice }}
 {{- range $pubs }}{{ $events = $events | append (dict "type" "publication" "date" .date "title" .title "place" .venue "url" (printf "https://doi.org/%s" .doi)) }}{{ end }}
-{{- range site.Data.timeline }}{{ $events = $events | append . }}{{ end }}
+{{- range hugo.Data.timeline }}{{ $events = $events | append . }}{{ end }}
 {{- $events = sort $events "date" "desc" }}
 {{- $types := slice }}
 {{- range $events }}{{ $types = $types | append .type }}{{ end }}
 {{- $types = uniq $types }}
-{{- $reviews := site.Data.reviews }}
+{{- $reviews := hugo.Data.reviews }}
 {{- $draft := not hugo.IsProduction }}
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <title>{{ site.Title }}</title>
   <meta name="description" content="{{ site.Params.description }}">
   <meta name="author" content="{{ site.Params.author }}">
@@ -24,9 +25,9 @@
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:image" content="{{ "picture.jpeg" | absURL }}">
   {{- $css := resources.Get "home/home.css" | minify | fingerprint }}
-  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
   {{- $js := resources.Get "home/home.js" | fingerprint }}
-  <script defer src="{{ $js.RelPermalink }}"></script>
+  <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -63,7 +64,7 @@
   <section id="research">
     <h2>Research</h2>
     <div class="grid">
-      {{- range site.Data.research }}
+      {{- range hugo.Data.research }}
       <article class="card reveal">
         <h3>{{ .title }}</h3>
         <p>{{ .summary }}</p>
@@ -105,7 +106,7 @@
   </section>
 
   <section id="experience">
-    {{- with site.Data.experience }}
+    {{- with hugo.Data.experience }}
     <div class="cv">
       {{- range $group := slice (dict "name" "Experience" "items" .positions) (dict "name" "Education" "items" .education) }}
       <div>
@@ -121,7 +122,7 @@
     {{- end }}
     <h2 class="sub">Awards</h2>
     <ul class="awards">
-      {{- range site.Data.awards }}
+      {{- range hugo.Data.awards }}
       <li class="reveal"><time>{{ .year }}</time><span><strong>{{ .title }}</strong><small>{{ .event }}</small></span></li>
       {{- end }}
     </ul>
@@ -155,7 +156,7 @@
   <section id="projects">
     <h2>Projects</h2>
     <div class="grid">
-      {{- range site.Data.projects }}
+      {{- range hugo.Data.projects }}
       <article class="card reveal">
         <p class="venue">{{ .kind }}</p>
         <h3>{{ if .url }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
