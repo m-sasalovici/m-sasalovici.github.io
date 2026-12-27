@@ -33,6 +33,9 @@ h3 a { text-decoration:none; }
 .media img, .media video, .media iframe, .yt { display:block; width:100%; aspect-ratio:16/9; object-fit:contain; border:1px solid var(--line); border-radius:6px; background:#fff; }
 .yt { cursor:pointer; background-size:contain; background-position:center; background-repeat:no-repeat; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 .yt span { display:inline-block; width:40px; height:40px; line-height:40px; border-radius:50%; background:rgba(22,22,24,.82); color:#fff; font-size:15px; }
+/* Browsers leave video posters out of print, so local videos print a still image instead. */
+.media .still { display:none; }
+@media print { .media video { display:none; } .media .still { display:block; } }
 .pub.playing { grid-template-columns:minmax(0,1fr); }
 .pub.playing > :last-child { grid-column:1; }
 .min { display:none; margin:0 0 8px auto; font:inherit; font-size:13px; padding:4px 14px; border:1px solid var(--line); border-radius:20px; background:#fff; color:inherit; cursor:pointer; }

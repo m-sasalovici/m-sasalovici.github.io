@@ -4,7 +4,7 @@ enableRobotsTXT: true
 disableKinds: [taxonomy, term, section, rss]
 
 params:
-  description: "PhD Candidate in Human-Computer-Interaction. Exploring In-Car Augmented Reality with a focus on user interactions and motion sickness."
+  description: "PhD Candidate in Human-Computer Interaction. Exploring In-Car Augmented Reality with a focus on user interactions and motion sickness."
   author: Markus Sasalovici
   # Profile links shown under your name.
   socialIcons:
