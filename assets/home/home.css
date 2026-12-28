@@ -63,6 +63,7 @@ h3 a { text-decoration:none; }
 .sub { margin-top:40px; }
 .awards li { display:grid; grid-template-columns:52px 1fr; gap:12px; padding:10px 0; border-top:1px solid var(--line); }
 .venue { font-size:13px; font-weight:600; color:var(--accent); }
+#projects .venue { color:var(--ink); }
 .authors { font-size:14px; color:var(--mute); margin-bottom:8px; }
 .authors strong { color:var(--ink); }
 .pub .links { font-size:14px; margin-top:10px; }
