@@ -13,7 +13,13 @@ a:hover { color:var(--accent); }
 .nav nav a[aria-current=location] { color:var(--accent); }
 .menu { display:none; }
 main, footer { max-width:1088px; margin:0 auto; padding:0 24px; }
-section { padding:72px 0 0; }
+section { padding:56px 0 64px; }
+/* Full-width bands separate the sections. The tints are translucent so the star field still shows. */
+@media screen {
+  #research, #projects { --tint:rgba(184,72,15,.05); }
+  #experience { --tint:rgba(53,88,201,.055); }
+  #research, #experience, #projects { background:var(--tint); box-shadow:0 0 0 100vmax var(--tint); clip-path:inset(0 -100vmax); }
+}
 h1 { font-size:clamp(36px,4.6vw,52px); line-height:1.05; letter-spacing:-.03em; margin:24px 0 16px; }
 h2 { font-size:28px; letter-spacing:-.02em; margin-bottom:20px; }
 h3 { font-size:18px; line-height:1.35; margin:2px 0 6px; }
@@ -77,13 +83,13 @@ small { display:block; color:var(--mute); font-size:13px; }
 .card { border:1px solid var(--line); border-radius:10px; padding:22px; background:#fff; }
 .total { margin:-12px 0 20px; }
 .total strong { font-size:40px; margin-right:6px; }
-.reviews { list-style:none; }
-.reviews li { display:grid; grid-template-columns:220px 1fr 40px; gap:16px; align-items:center; padding:12px 0; border-top:1px solid var(--line); }
+.reviews { list-style:none; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); column-gap:36px; }
+.reviews li { display:grid; grid-template-columns:1fr auto 14px; gap:10px; align-items:center; padding:8px 0; border-top:1px solid var(--line); font-size:14.5px; line-height:1.35; }
 .dots { display:flex; flex-wrap:wrap; gap:5px; }
 .dots i { width:9px; height:9px; border-radius:50%; background:var(--ink); }
 .n { text-align:right; color:var(--mute); }
 .todo { border:1px dashed var(--accent); border-radius:8px; padding:14px 18px; color:var(--mute); font-size:14px; }
-footer { padding-top:80px; padding-bottom:40px; font-size:13px; color:var(--mute); }
+footer { padding-top:24px; padding-bottom:40px; font-size:13px; color:var(--mute); }
 @media screen { .js .reveal { opacity:0; transform:translateY(14px); transition:opacity .6s,transform .6s; } }
 .js .reveal.in { opacity:1; transform:none; }
 @media (max-width:760px) {
@@ -106,7 +112,10 @@ footer { padding-top:80px; padding-bottom:40px; font-size:13px; color:var(--mute
   .timeline li { grid-template-columns:70px 1fr; gap:28px; }
   .timeline li::before { left:80px; }
   .timeline li::after { left:84px; }
-  .reviews li { grid-template-columns:110px 1fr 30px; }
+  .reviews { grid-template-columns:1fr 1fr; column-gap:16px; }
+  .reviews li { grid-template-columns:auto 1fr; align-content:start; row-gap:4px; }
+  .reviews .who { grid-column:1/-1; }
+  .reviews .n { text-align:left; }
 }
 /* Touch targets of at least 44px, per Apple's Human Interface Guidelines (HIG Compliance Auditor, Omraj Kumar). */
 @media (pointer:coarse) {
