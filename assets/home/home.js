@@ -1,6 +1,6 @@
 (() => {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const INK = '22,22,24', ACCENT = '29,68,151', TAU = Math.PI * 2;
+  const INK = '22,22,24', ACCENT = '184,72,15', TAU = Math.PI * 2;
   const ink = a => `rgba(${INK},${a})`, accent = a => `rgba(${ACCENT},${a})`;
   const clamp = v => Math.min(1, Math.max(0, v));
   const ease = v => { v = clamp(v); return v * v * (3 - 2 * v); };
