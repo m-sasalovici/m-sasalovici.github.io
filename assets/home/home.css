@@ -1,4 +1,5 @@
-:root { --ink:#161618; --mute:#66666c; --line:#e6e6e3; --bg:#fdfdfc; --accent:#b8480f; }
+/* Accent, teal and pale blue are taken from the route map (Figure 2) of the Bumpy Ride paper. */
+:root { --ink:#161618; --mute:#66666c; --line:#e6e6e3; --bg:#fdfdfc; --accent:#1d4497; --teal:#8cc8bc; --pale:#d0ddf1; }
 * { box-sizing:border-box; margin:0; padding:0; }
 html { scroll-behavior:smooth; scroll-padding-top:72px; }
 body { background:var(--bg); color:var(--ink); font:16px/1.6 Inter,-apple-system,"Segoe UI",Roboto,sans-serif; }
@@ -16,8 +17,8 @@ main, footer { max-width:1088px; margin:0 auto; padding:0 24px; }
 section { padding:56px 0 64px; }
 /* Full-width bands separate the sections. The tints are translucent so the star field still shows. */
 @media screen {
-  #research, #projects { --tint:rgba(184,72,15,.05); }
-  #experience { --tint:rgba(53,88,201,.055); }
+  #research, #projects { --tint:rgba(208,221,241,.32); }
+  #experience { --tint:rgba(140,200,188,.13); }
   #research, #experience, #projects { background:var(--tint); box-shadow:0 0 0 100vmax var(--tint); clip-path:inset(0 -100vmax); }
 }
 h1 { font-size:clamp(36px,4.6vw,52px); line-height:1.05; letter-spacing:-.03em; margin:24px 0 16px; }
@@ -67,14 +68,15 @@ h3 a { text-decoration:none; }
 .pub .links { font-size:14px; margin-top:10px; }
 .filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px; }
 .filters button { font:inherit; font-size:13px; padding:4px 14px; border:1px solid var(--line); border-radius:20px; background:#fff; color:inherit; cursor:pointer; }
-.filters button[aria-pressed=true] { background:var(--ink); border-color:var(--ink); color:#fff; }
+.filters button[aria-pressed=true] { background:var(--accent); border-color:var(--accent); color:#fff; }
 .timeline { list-style:none; }
 .timeline li { display:grid; grid-template-columns:90px 1fr; gap:36px; position:relative; padding-bottom:24px; }
 .timeline li[hidden] { display:none; }
 .timeline li::before { content:""; position:absolute; left:107px; top:8px; width:9px; height:9px; border-radius:50%; background:var(--ink); }
 .timeline li::after { content:""; position:absolute; left:111px; top:22px; bottom:2px; border-left:2px dotted #c4c4c0; }
-.timeline li[data-type=talk]::before { background:var(--accent); }
-.timeline li[data-type=visit]::before { background:#3558c9; }
+.timeline li[data-type=publication]::before { background:var(--accent); }
+.timeline li[data-type=talk]::before { background:var(--teal); }
+.timeline li[data-type=visit]::before { background:var(--pale); border:1px solid var(--accent); }
 .timeline li[data-type=milestone]::before { background:var(--bg); border:2px solid var(--ink); }
 time { font-size:14px; color:var(--mute); }
 .tag { display:block; font-size:12px; color:var(--mute); text-transform:capitalize; }
@@ -86,7 +88,7 @@ small { display:block; color:var(--mute); font-size:13px; }
 .reviews { list-style:none; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); column-gap:36px; }
 .reviews li { display:grid; grid-template-columns:1fr auto 14px; gap:10px; align-items:center; padding:8px 0; border-top:1px solid var(--line); font-size:14.5px; line-height:1.35; }
 .dots { display:flex; flex-wrap:wrap; gap:5px; }
-.dots i { width:9px; height:9px; border-radius:50%; background:var(--ink); }
+.dots i { width:9px; height:9px; border-radius:50%; background:var(--accent); }
 .n { text-align:right; color:var(--mute); }
 .todo { border:1px dashed var(--accent); border-radius:8px; padding:14px 18px; color:var(--mute); font-size:14px; }
 footer { padding-top:24px; padding-bottom:40px; font-size:13px; color:var(--mute); }
