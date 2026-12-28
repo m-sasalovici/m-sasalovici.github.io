@@ -75,7 +75,7 @@ h3 a { text-decoration:none; }
 .timeline li[hidden] { display:none; }
 .timeline li::before { content:""; position:absolute; left:107px; top:8px; width:9px; height:9px; border-radius:50%; background:var(--ink); }
 .timeline li::after { content:""; position:absolute; left:111px; top:22px; bottom:2px; border-left:2px dotted #c4c4c0; }
-.timeline li[data-type=talk]::before { background:var(--accent); }
+.timeline li[data-type=publication]::before { background:var(--accent); }
 .timeline li[data-type=visit]::before { background:#3558c9; }
 .timeline li[data-type=milestone]::before { background:var(--bg); border:2px solid var(--ink); }
 time { font-size:14px; color:var(--mute); }
