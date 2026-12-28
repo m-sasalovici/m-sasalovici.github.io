@@ -16,9 +16,10 @@ a:hover { color:var(--accent); }
 main, footer { max-width:1088px; margin:0 auto; padding:0 24px; }
 section { padding:56px 0 64px; }
 /* Full-width bands separate the sections. The tints are translucent so the star field still shows;
-   their pale blue and teal come from the route map (Figure 2) of the Bumpy Ride paper. */
+   their pale blue, teal and building grey come from the route map (Figure 2) of the Bumpy Ride paper. */
 @media screen {
-  #research, #projects { --tint:rgba(208,221,241,.32); }
+  #research { --tint:rgba(208,221,241,.32); }
+  #projects { --tint:rgba(0,0,0,.045); }
   #experience { --tint:rgba(140,200,188,.13); }
   #research, #experience, #projects { background:var(--tint); box-shadow:0 0 0 100vmax var(--tint); clip-path:inset(0 -100vmax); }
 }
