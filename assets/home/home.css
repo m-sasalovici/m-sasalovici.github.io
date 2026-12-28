@@ -1,6 +1,7 @@
 :root { --ink:#161618; --mute:#66666c; --line:#e6e6e3; --bg:#fdfdfc; --accent:#b8480f; }
 * { box-sizing:border-box; margin:0; padding:0; }
-html { scroll-behavior:smooth; scroll-padding-top:72px; }
+/* Just under the top bar's height, so a section's backdrop reaches it after a menu jump. */
+html { scroll-behavior:smooth; scroll-padding-top:52px; }
 body { background:var(--bg); color:var(--ink); font:16px/1.6 Inter,-apple-system,"Segoe UI",Roboto,sans-serif; }
 a { color:inherit; text-underline-offset:3px; }
 a:hover { color:var(--accent); }
